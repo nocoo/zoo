@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 
 const rootDir = process.cwd();
-const distDir = path.join(rootDir, "dist");
+const distDir = path.join(rootDir, ".cloudflare", "output", "v1", "workers", "default", "assets");
 const outDir = path.join(rootDir, "dist-mac");
 const appName = "小小动物岛";
 const executableName = "Zoo";
@@ -15,7 +15,9 @@ const resourcesDir = path.join(contentsDir, "Resources");
 const targetDistDir = path.join(resourcesDir, "dist");
 
 if (!fs.existsSync(path.join(distDir, "index.html"))) {
-  console.error("未找到 dist/index.html，请先运行 npm run build。");
+  console.error(
+    "未找到 .cloudflare/output/v1/workers/default/assets/index.html，请先运行 npm run build。",
+  );
   process.exit(1);
 }
 

@@ -57,13 +57,14 @@ Development listens on `127.0.0.1:7058`; local Caddy supplies `https://zoo.dev.h
 npm run preview -- --port 17058
 ```
 
-Deploy with repository-local Wrangler and the operator's existing Cloudflare authentication:
+Deploy with repository-local Cloudflare CLI (`cf`), Build Output v1 (`.cloudflare/output`), and the operator's existing Cloudflare authentication:
 
 ```sh
+npm run deploy:check
 npm run deploy
 ```
 
-`wrangler.jsonc` binds the assets-only Worker `zoo` to `zoo.hexly.ai`. There is no application backend, database, binding or runtime secret. This repository has not migrated to `cf` project configuration; the installed CLI's `cf pages deploy` is a legacy-command stub, not a replacement for this project's Wrangler Worker deployment.
+`cloudflare.config.ts` binds the assets-only Worker `zoo` to `zoo.hexly.ai`. There is no application backend, database, binding or runtime secret.
 
 The build emits anonymous `GET /api/live` JSON containing `status: "ok"`, the top-level `package.json` `version` and the build-time Git HEAD as `revision`, served with `Cache-Control: no-store`. It proves static deployment availability and build identity only, not the health of speech providers or other external services. Release builds must use committed source so the revision identifies the deployed source.
 
@@ -80,7 +81,7 @@ python3 -B scripts/generate-audio.py --check --bilingual-day --until-provider-er
 npm run check:live
 ```
 
-Content checks verify category counts, unique IDs, image existence and Chinese number readings; the build checks TypeScript. PWA checks cover app-shell files, the image-cache limit, offline entry, missing-image hints and audio/health cache bypasses. Health checks own a temporary local Worker without an account or remote bindings on ephemeral local ports, checking GET/HEAD, JSON, version, revision and no-store behavior. The installed workerd supports compatibility dates through 2026-10-08, which the local test configuration explicitly uses; production retains 2026-10-09 and requires separate online acceptance.
+Content checks verify category counts, unique IDs, image existence and Chinese number readings; the build runs `cf workers types && tsc --noEmit` and `cf build`. PWA checks cover app-shell files, the image-cache limit, offline entry, missing-image hints and audio/health cache bypasses. Health checks start `vite preview` (the `@cloudflare/vite-plugin` local Worker runtime) on an ephemeral local port against `.cloudflare/output/v1/workers/default/`, checking GET/HEAD, JSON, version, revision and no-store behavior.
 
 Existing Chromium smoke checks cover category selection, filters, favorites persistence, full-screen navigation and closing, number 30, parent information and 320/390/768/1440 px layouts. Chromium also verifies offline reopening and images. WebKit checks online mobile layout and navigation, but its automated offline reload returned an internal error. Physical iPhone Home Screen, status-bar and offline behavior, as well as actual iOS/Android touch and pronunciation quality, still need device verification. These are basic checks, not a comprehensive quality audit.
 

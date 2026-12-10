@@ -33,13 +33,14 @@ const caches = {
     };
   },
 };
+const assetsDir = ".cloudflare/output/v1/workers/default/assets";
 let online = true;
-const worker = await readFile("dist/sw.js", "utf8");
+const worker = await readFile(`${assetsDir}/sw.js`, "utf8");
 const shell = JSON.parse(worker.match(/const SHELL = (.*);/)[1]);
 assert.ok(shell.includes("/"));
 assert.ok(!shell.some((url) => /^\/(api|art|audio|audio-edge|voice-preview)\//.test(url)));
 for (const url of shell)
-  assert.ok((await stat(`dist${url === "/" ? "/index.html" : url}`)).isFile());
+  assert.ok((await stat(`${assetsDir}${url === "/" ? "/index.html" : url}`)).isFile());
 vm.runInNewContext(worker, {
   caches,
   URL,

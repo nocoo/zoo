@@ -4,15 +4,18 @@
   "description": "A gentle Chinese picture-learning island for little explorers.",
   "scripts": {
     "predev": "node scripts/build-media.mjs",
-    "dev": "vite --host 127.0.0.1",
-    "build": "node scripts/build-media.mjs && tsc --noEmit && vite build && node scripts/build-live.mjs && node scripts/build-pwa.mjs",
+    "dev": "cf dev -- --host 127.0.0.1",
+    "cf:typegen": "cf workers types",
+    "typecheck": "cf workers types && tsc --noEmit",
+    "build": "node scripts/build-media.mjs && npm run typecheck && cf build && node scripts/build-live.mjs && node scripts/build-pwa.mjs",
     "build:mac": "npm run build && node scripts/build-mac.mjs",
     "lint": "biome check --error-on-warnings .",
     "lint:fix": "biome check --write .",
     "check": "node --experimental-strip-types scripts/check.ts",
     "check:live": "node scripts/check-live.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 7058",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && cf deploy --prebuilt",
+    "deploy:check": "cf deploy --prebuilt --dry-run"
   },
   "repository": {
     "type": "git",
@@ -35,13 +38,14 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@cloudflare/vite-plugin": "2.0.0",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "cf": "1.0.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1",
-    "wrangler": "^4.171.0"
+    "vite": "^8.4.1"
   },
   "private": true,
   "overrides": {

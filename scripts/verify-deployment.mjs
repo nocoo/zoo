@@ -35,7 +35,7 @@ for (const path of [
   const response = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(30000) });
   assert.ok(response.ok, `${path}: ${response.status}`);
   const remote = Buffer.from(await response.arrayBuffer());
-  const local = await readFile(`dist${path}`);
+  const local = await readFile(`.cloudflare/output/v1/workers/default/assets${path}`);
   const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
   assert.equal(hash(remote), hash(local), `Production bytes differ: ${path}`);
 }
