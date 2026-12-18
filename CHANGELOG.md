@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.8.1 - 2026-12-19
+
+- Bump pinned `nocoo/base-ci` workflows and actions to `v2026.27` (`a8a318475855`) and Node.js to `26.15.1` (addresses CVE-2026-143945).
+
 ## v1.8.0 - 2026-11-07
 
 - Add ten more animals, bringing 动物朋友 to 60 and the library to 360 cards: peacock, parrot, eagle, ostrich, swan, tadpole, jellyfish, seahorse, hamster and polar bear. A new 天空飞鸟 filter holds the four birds, so the groups read 森林草原 18, 农场伙伴 13, 水边伙伴 16, 花园小伙伴 9 and 天空飞鸟 4.

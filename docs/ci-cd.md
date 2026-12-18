@@ -1,6 +1,6 @@
 # CI And Automatic Deployment
 
-`.github/workflows/pipeline.yml` and `.github/workflows/quality-slots.yml` run on main pushes, pull requests targeting main and manual dispatch. The quality slots install the lockfile with Node 26.12.1, run the existing content/audio/PWA checks, build with `cf build`, check the local health endpoint and perform a `cf deploy --prebuilt --dry-run`. These are basic project checks, not a comprehensive 6DQ suite. PR jobs receive no deployment credentials.
+`.github/workflows/pipeline.yml` and `.github/workflows/quality-slots.yml` run on main pushes, pull requests targeting main and manual dispatch. The quality slots install the lockfile with Node 26.15.1, run the existing content/audio/PWA checks, build with `cf build`, check the local health endpoint and perform a `cf deploy --prebuilt --dry-run`. These are basic project checks, not a comprehensive 6DQ suite. PR jobs receive no deployment credentials.
 
 After Check succeeds, the main-only Deploy Production job builds the same commit and deploys the existing `zoo` Worker. Deployment is serialized without canceling an active upload. It checks remote main before setup and again before uploading, skipping superseded commits. Never deploy a pull-request branch or use `pull_request_target` to run untrusted code with secrets.
 
