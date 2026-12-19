@@ -1,4 +1,4 @@
-# System1 quality slots, native mode (system1-quality v1.3.0, base-ci v2026.27).
+# System1 quality slots, native mode (system1-quality v1.3.0, base-ci v2026.29).
 # L2 Runtime, L3 Integration, and L4 E2E are declared `na` and stay skipped.
 name: Quality slots
 
@@ -14,6 +14,7 @@ permissions:
   actions: read
 
 env:
+  BUN_VERSION: "1.5.0"
   NODE_VERSION: "26.15.1"
   NO_COLOR: "1"
 
@@ -32,13 +33,14 @@ jobs:
           sparse-checkout: |
             src
             scripts
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          package-manager: npm
           node-version: ${{ env.NODE_VERSION }}
+      - uses: nocoo/base-ci/.github/actions/bun-check@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
           install-policy: blocked
-      - name: TypeScript check
-        run: npm run cf:typegen && npm run typecheck
+          pre-command: bun run cf:typegen
       - name: Record tested SHA
         id: record-sha
         if: always()
@@ -60,13 +62,9 @@ jobs:
             docs
             scripts
             src
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/bun-lint-fmt@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
         with:
-          package-manager: npm
-          node-version: ${{ env.NODE_VERSION }}
-          install-policy: blocked
-      - name: Lint and format check
-        run: npm run lint
+          bun-version: ${{ env.BUN_VERSION }}
       - name: Record tested SHA
         id: record-sha
         if: always()
@@ -85,7 +83,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github
-      - uses: nocoo/base-ci/.github/actions/lint-workflows@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/lint-workflows@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
       - name: Record tested SHA
         id: record-sha
         if: always()
@@ -115,7 +113,7 @@ jobs:
             !/public/voice-preview/
             !/public/icons/
             !/public/assets/
-      - uses: nocoo/base-ci/.github/actions/scan-secrets@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/scan-secrets@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
       - name: Record tested SHA
         id: record-sha
         if: always()
@@ -134,9 +132,9 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github
-      - uses: nocoo/base-ci/.github/actions/scan-dependencies@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/scan-dependencies@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
         with:
-          lockfiles: "package-lock.json"
+          lockfiles: "bun.lock"
       - name: Record tested SHA
         id: record-sha
         if: always()
@@ -161,20 +159,21 @@ jobs:
             !/public/audio/
             !/public/audio-edge/
             !/public/voice-preview/
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/setup-js@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
         with:
-          package-manager: npm
+          package-manager: bun
+          runtime-version: ${{ env.BUN_VERSION }}
           node-version: ${{ env.NODE_VERSION }}
           install-policy: project
       - name: Build production bundle and verify PWA
         env:
           ZOO_CI_SPARSE_MEDIA: "1"
         run: |
-          node scripts/build-media.mjs
+          bun scripts/build-media.mjs
           ./node_modules/.bin/cf build
-          node scripts/build-live.mjs
-          node scripts/build-pwa.mjs
-          node scripts/check-pwa.mjs
+          bun scripts/build-live.mjs
+          bun scripts/build-pwa.mjs
+          bun scripts/check-pwa.mjs
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: cf-output-${{ github.sha }}
@@ -212,17 +211,18 @@ jobs:
             !/public/audio/
             !/public/audio-edge/
             !/public/voice-preview/
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/setup-js@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
         with:
-          package-manager: npm
+          package-manager: bun
+          runtime-version: ${{ env.BUN_VERSION }}
           node-version: ${{ env.NODE_VERSION }}
-          install-policy: project
+          install-policy: blocked
       - name: Content, player and schedule checks
         env:
           ZOO_SKIP_MEDIA_BYTES: "1"
         run: |
-          npm run check
-          node --experimental-strip-types scripts/check-audio-player.ts
+          bun run check
+          bun scripts/check-audio-player.ts
           python3 scripts/check-audio-schedule.py
       - name: Record tested SHA
         id: record-sha
@@ -268,9 +268,10 @@ jobs:
             /*
             !/design/
             !/public/
-      - uses: nocoo/base-ci/.github/actions/setup-js@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/setup-js@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
         with:
-          package-manager: npm
+          package-manager: bun
+          runtime-version: ${{ env.BUN_VERSION }}
           node-version: ${{ env.NODE_VERSION }}
           install-policy: project
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -278,9 +279,9 @@ jobs:
           name: cf-output-${{ github.sha }}
           path: .cloudflare/output
       - name: Local Worker health check
-        run: npm run check:live
+        run: bun run check:live
       - name: Dry-run Cloudflare deploy
-        run: npm run deploy:check
+        run: bun run deploy:check
       - name: Record tested SHA
         id: record-sha
         if: always()
@@ -308,7 +309,7 @@ jobs:
     steps:
       - name: Verify quality slots
         id: gate
-        uses: nocoo/base-ci/.github/actions/z1-gate@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/z1-gate@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
         with:
           needs-json: ${{ toJSON(needs) }}
           expected-sha: ${{ github.sha }}

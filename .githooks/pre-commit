@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v bun >/dev/null 2>&1; then
+  echo "error: bun is required for pre-commit checks." >&2
+  exit 1
+fi
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "error: gitleaks is required for pre-commit secret scanning." >&2
+  exit 1
+fi
+
+bun fmt --staged --no-script
+bun lint --staged --no-script --max-warnings=0
+
+repo_root="$(git rev-parse --show-toplevel)"
+snap="$(mktemp -d "${TMPDIR:-/tmp}/zoo-pre-commit-XXXXXX")"
+trap 'rm -rf "$snap"' EXIT
+
+git checkout-index --force --prefix="$snap/" -- \
+  package.json tsconfig.json vite.config.ts cloudflare.config.ts bunfig.toml index.html
+git ls-files -z --cached -- src scripts | xargs -0 git checkout-index --force --prefix="$snap/" --
+
+ln -s "$repo_root/node_modules" "$snap/node_modules"
+ln -s "$repo_root/public" "$snap/public"
+if [ -d "$repo_root/.cloudflare" ]; then
+  ln -s "$repo_root/.cloudflare" "$snap/.cloudflare"
+fi
+
+(
+  cd "$snap"
+  bun check --no-script
+  GIT_DIR="$repo_root/.git" ZOO_SKIP_MEDIA_BYTES=1 bun scripts/check.ts
+  bun scripts/check-audio-player.ts
+)
+
+gitleaks git --staged --no-banner --redact

@@ -42,29 +42,29 @@ Zoo 是一个静态网页应用，用纸感卡通插画帮助孩子认识身边�
 
 ## 开发
 
-使用 Node.js 22.18+ 或 24+ 与 npm。本机安装须遵循机器的批准镜像源政策。
+使用 Bun 1.5.0 与 Node.js 22.18+（`cf` CLI 与 `check:live` 仍依赖 Node）。本机安装须遵循机器的批准镜像源政策。
 
 ```sh
-npm ci
-npm run dev
-npm run check
-npm run build
-npm run build:mac
+bun install --frozen-lockfile
+bun run dev
+bun run check
+bun run build
+bun run build:mac
 ```
 
-`npm run build:mac` 会先执行网页构建，再通过 [build-mac.mjs](scripts/build-mac.mjs) 编译 [macos/](macos) 下的原生 Swift `WKWebView` 外壳，将 `.cloudflare/output/v1/workers/default/assets/` 资源打入本地离线应用 `dist-mac/小小动物岛.app`（`dist-mac/` 已加入 `.gitignore`，不引入 monorepo 拆分）。
+`bun run build:mac` 会先执行网页构建，再通过 [build-mac.mjs](scripts/build-mac.mjs) 编译 [macos/](macos) 下的原生 Swift `WKWebView` 外壳，将 `.cloudflare/output/v1/workers/default/assets/` 资源打入本地离线应用 `dist-mac/小小动物岛.app`（`dist-mac/` 已加入 `.gitignore`，不引入 monorepo 拆分）。
 
-开发服务监听 `127.0.0.1:7058`，本机 Caddy 提供 `https://zoo.dev.hexly.ai`。`npm run preview` 在相同端口预览构建结果，运行前应停止开发服务。Service Worker 仅在生产构建中注册；离线验证请在保留测试端口使用生产预览，不要缓存开发服务器。
+开发服务监听 `127.0.0.1:7058`，本机 Caddy 提供 `https://zoo.dev.hexly.ai`。`bun run preview` 在相同端口预览构建结果，运行前应停止开发服务。Service Worker 仅在生产构建中注册；离线验证请在保留测试端口使用生产预览，不要缓存开发服务器。
 
 ```sh
-npm run preview -- --port 17058
+bun run preview -- --port 17058
 ```
 
 部署使用仓库安装的 Cloudflare CLI（`cf`）与 Build Output v1（`.cloudflare/output`）和操作者已有的 Cloudflare 登录：
 
 ```sh
-npm run deploy:check
-npm run deploy
+bun run deploy:check
+bun run deploy
 ```
 
 `cloudflare.config.ts` 将静态资源 Worker `zoo` 绑定到 `zoo.hexly.ai`。无应用后端、数据库、绑定或运行时密钥。
@@ -74,17 +74,20 @@ npm run deploy
 ## 测试
 
 ```sh
-npm run check
-npm run build
-node scripts/check-pwa.mjs
-node --experimental-strip-types scripts/check-audio-player.ts
+bun run format
+bun run lint
+bun run typecheck
+bun run check
+bun run build
+bun scripts/check-pwa.mjs
+bun scripts/check-audio-player.ts
 python3 -B scripts/check-audio-schedule.py
 python3 -B scripts/generate-edge-audio.py --check
 python3 -B scripts/generate-audio.py --check --bilingual-day --until-provider-error
-npm run check:live
+bun run check:live
 ```
 
-内容检查验证分类数量、唯一 ID、图片存在性和数字读法；构建运行 `cf workers types && tsc --noEmit` 与 `cf build`。PWA 检查覆盖应用文件、图片缓存上限、离线入口、缺图提示及音频/健康接口绕过缓存。健康检查通过 `vite preview`（`@cloudflare/vite-plugin` 本地 Worker 运行时）在随机本地端口启动 `.cloudflare/output/v1/workers/default/`，验证 GET/HEAD、JSON、版本、revision 和禁止缓存。
+内容检查验证分类数量、唯一 ID、图片存在性和数字读法；构建运行 `cf workers types && bun check --no-script` 与 `cf build`。PWA 检查覆盖应用文件、图片缓存上限、离线入口、缺图提示及音频/健康接口绕过缓存。健康检查通过 Node 运行 `vite preview`（`@cloudflare/vite-plugin` 本地 Worker 运行时）在随机本地端口启动 `.cloudflare/output/v1/workers/default/`，验证 GET/HEAD、JSON、版本、revision 和禁止缓存。
 
 已有 Chromium 烟测覆盖分类、筛选、收藏持久化、全屏导航与关闭、数字 30、家长信息及 320/390/768/1440 px 布局；Chromium 也验证了离线重开和图片。WebKit 验证了在线移动布局与导航，但自动化离线重载返回内部错误。真实 iPhone 主屏幕、状态栏、离线使用及 iOS/Android 触摸和实际发音仍需设备验证。这些是基础验证，不是完整质量审计。
 

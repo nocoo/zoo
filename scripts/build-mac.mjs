@@ -16,7 +16,7 @@ const targetDistDir = path.join(resourcesDir, "dist");
 
 if (!fs.existsSync(path.join(distDir, "index.html"))) {
   console.error(
-    "未找到 .cloudflare/output/v1/workers/default/assets/index.html，请先运行 npm run build。",
+    "未找到 .cloudflare/output/v1/workers/default/assets/index.html，请先运行 bun run build。",
   );
   process.exit(1);
 }

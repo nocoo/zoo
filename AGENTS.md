@@ -5,11 +5,14 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Media & UI](docs/05-medi
 
 ## Commands & Pitfalls
 
-- Dev: `npm run dev` (`cf dev`) behind `https://zoo.dev.hexly.ai` (`7058`, no SW); stop dev before `npm run preview` (`7058`); offline SW checks use `vite preview --port 17058`.
-- Cloudflare CLI (`cf@1.0.0`, `cloudflare.config.ts`): `npm run cf:typegen` (`cf workers types`), `npm run typecheck`, `npm run build` (`cf build` → `.cloudflare/output/v1/workers/default/assets/`), `npm run deploy:check` (`cf deploy --prebuilt --dry-run`).
-- Extra checks: `node scripts/check-pwa.mjs`, `node --experimental-strip-types scripts/check-audio-player.ts`, `python3 -B scripts/check-audio-schedule.py`.
+- Dev: `bun run dev` (`cf dev`) behind `https://zoo.dev.hexly.ai` (`7058`, no SW); stop dev before `bun run preview` (`7058`); offline SW checks use `vite preview --port 17058`.
+- Toolchain: Bun `1.5.0` (`bunfig.toml`, `bun.lock`) with Node `26.15.1` kept for `cf` CLI (`cloudflare.config.ts` loading fails on Bun) and `check:live` (`vite preview` under Bun times out).
+- Cloudflare CLI (`cf@1.0.0`, `cloudflare.config.ts`): `bun run cf:typegen` (`cf workers types`), `bun run typecheck` (`cf workers types && bun check --no-script`), `bun run build` (`cf build` → `.cloudflare/output/v1/workers/default/assets/`), `bun run deploy:check` (`cf deploy --prebuilt --dry-run`).
+- Extra checks: `bun scripts/check-pwa.mjs`, `bun scripts/check-audio-player.ts`, `python3 -B scripts/check-audio-schedule.py`, `bun run format`, `bun run lint`.
 - Offline audio checks (no keys): `python3 -B scripts/generate-edge-audio.py --check` and `scripts/generate-audio.py --check --bilingual-day`.
-- No repo Git hooks; run `npm run lint`, `npm run typecheck`, `npm run check`, `npm run build`, `node scripts/check-pwa.mjs`, `npm run check:live`, and `npm run deploy:check` manually before pushing.
+- Keep `sharp` in `overrides` (`0.35.5`): required transitively by `miniflare` and directly by `scripts/generate-icons.mjs` (`flatten`, `ensureAlpha`, SVG `composite` `dest-in`, `create`).
+- Repo hook `.githooks/pre-commit` (enable via `git config core.hooksPath .githooks`) runs `bun fmt --staged`, `bun lint --staged --max-warnings=0`, staged snapshot `bun check --no-script` + `ZOO_SKIP_MEDIA_BYTES=1 bun scripts/check.ts` + `bun scripts/check-audio-player.ts`, and `gitleaks git --staged`.
+- No `css/*`/`html/*` rules in `bun lint` and `security/noSecrets` is handled by `gitleaks`.
 
 ## Invariants
 
