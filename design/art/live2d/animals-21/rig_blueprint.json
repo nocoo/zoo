@@ -1,0 +1,200 @@
+{
+  "tail": {
+    "file": "layers/tail.webp",
+    "bbox": [
+      878,
+      412,
+      980,
+      517
+    ],
+    "center": [
+      929.0,
+      464.5
+    ],
+    "size": [
+      102,
+      105
+    ],
+    "bytes": 14722
+  },
+  "body": {
+    "file": "layers/body.webp",
+    "bbox": [
+      209,
+      346,
+      915,
+      887
+    ],
+    "center": [
+      562.0,
+      616.5
+    ],
+    "size": [
+      706,
+      541
+    ],
+    "bytes": 520990
+  },
+  "ear_l": {
+    "file": "layers/ear_l.webp",
+    "bbox": [
+      82,
+      152,
+      323,
+      325
+    ],
+    "center": [
+      202.5,
+      238.5
+    ],
+    "size": [
+      241,
+      173
+    ],
+    "bytes": 45112
+  },
+  "ear_r": {
+    "file": "layers/ear_r.webp",
+    "bbox": [
+      552,
+      206,
+      770,
+      404
+    ],
+    "center": [
+      661.0,
+      305.0
+    ],
+    "size": [
+      218,
+      198
+    ],
+    "bytes": 43302
+  },
+  "head_clean": {
+    "file": "layers/head_clean.webp",
+    "bbox": [
+      118,
+      205,
+      645,
+      649
+    ],
+    "center": [
+      381.5,
+      427.0
+    ],
+    "size": [
+      527,
+      444
+    ],
+    "bytes": 296714
+  },
+  "eye_l_open": {
+    "file": "layers/eye_l_open.webp",
+    "bbox": [
+      254,
+      331,
+      291,
+      373
+    ],
+    "center": [
+      272.5,
+      352.0
+    ],
+    "size": [
+      37,
+      42
+    ],
+    "bytes": 2390
+  },
+  "eye_r_open": {
+    "file": "layers/eye_r_open.webp",
+    "bbox": [
+      490,
+      367,
+      528,
+      411
+    ],
+    "center": [
+      509.0,
+      389.0
+    ],
+    "size": [
+      38,
+      44
+    ],
+    "bytes": 2600
+  },
+  "eye_l_closed": {
+    "file": "layers/eye_l_closed.webp",
+    "bbox": [
+      238,
+      332,
+      298,
+      366
+    ],
+    "center": [
+      268.0,
+      349.0
+    ],
+    "size": [
+      60,
+      34
+    ],
+    "bytes": 2452
+  },
+  "eye_r_closed": {
+    "file": "layers/eye_r_closed.webp",
+    "bbox": [
+      481,
+      368,
+      542,
+      406
+    ],
+    "center": [
+      511.5,
+      387.0
+    ],
+    "size": [
+      61,
+      38
+    ],
+    "bytes": 2552
+  },
+  "mouth_closed": {
+    "file": "layers/mouth_closed.webp",
+    "bbox": [
+      314,
+      507,
+      417,
+      565
+    ],
+    "center": [
+      365.5,
+      536.0
+    ],
+    "size": [
+      103,
+      58
+    ],
+    "bytes": 9066
+  },
+  "mouth_open": {
+    "file": "layers/mouth_open.webp",
+    "bbox": [
+      237,
+      471,
+      495,
+      619
+    ],
+    "center": [
+      366.0,
+      545.0
+    ],
+    "size": [
+      258,
+      148
+    ],
+    "bytes": 29060
+  }
+}

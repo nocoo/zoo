@@ -1,0 +1,26 @@
+{
+  "pass": "pass1_structure",
+  "layers": [
+    {
+      "file": "layer_00.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1670561
+    },
+    {
+      "file": "layer_01.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 2009523
+    },
+    {
+      "file": "layer_02.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1631904
+    }
+  ]
+}

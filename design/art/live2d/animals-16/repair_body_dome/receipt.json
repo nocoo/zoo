@@ -1,0 +1,13 @@
+{
+  "pass": "repair_body_dome",
+  "note": "Deterministic convex-dome alpha trim of pass1_structure/layer_00.png (cy=395, rx=236, ry=92) so body underlap stays hidden behind tilting head_clean while preserving 100% original NB3 torso/belly/feet pixels.",
+  "layers": [
+    {
+      "file": "layer_00.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1842295
+    }
+  ]
+}

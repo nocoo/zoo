@@ -1,0 +1,34 @@
+{
+  "pass": "pass2_expressions",
+  "split_subcalls": true,
+  "layers": [
+    {
+      "file": "layer_00.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1572952
+    },
+    {
+      "file": "layer_01.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1531331
+    },
+    {
+      "file": "layer_02.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1719666
+    },
+    {
+      "file": "layer_03.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1576181
+    }
+  ]
+}

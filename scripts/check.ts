@@ -136,6 +136,12 @@ for (const rig of live2dRigs) {
   if (layerSet.has("mane")) assert.ok(rig.pivots.mane, `Missing mane pivot in ${rig.id}`);
   if (layerSet.has("ear_l")) assert.ok(rig.pivots.earL, `Missing earL pivot in ${rig.id}`);
   if (layerSet.has("ear_r")) assert.ok(rig.pivots.earR, `Missing earR pivot in ${rig.id}`);
+  if (layerSet.has("eye_r_open") || layerSet.has("eye_r_closed")) {
+    assert.ok(
+      layerSet.has("eye_r_open") && layerSet.has("eye_r_closed") && rig.pivots.eyeR,
+      `Incomplete right eye config in ${rig.id}`,
+    );
+  }
   if (layerSet.has("mouth_closed") || layerSet.has("mouth_open")) {
     assert.ok(rig.pivots.mouth, `Missing mouth pivot in ${rig.id}`);
   }

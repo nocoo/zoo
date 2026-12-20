@@ -1,0 +1,164 @@
+{
+  "body": {
+    "file": "layers/body.webp",
+    "bbox": [
+      246,
+      268,
+      865,
+      910
+    ],
+    "center": [
+      555.5,
+      589.0
+    ],
+    "size": [
+      619,
+      642
+    ],
+    "bytes": 321488
+  },
+  "front_prop": {
+    "file": "layers/front_prop.webp",
+    "bbox": [
+      459,
+      514,
+      778,
+      694
+    ],
+    "center": [
+      618.5,
+      604.0
+    ],
+    "size": [
+      319,
+      180
+    ],
+    "bytes": 65672
+  },
+  "head_clean": {
+    "file": "layers/head_clean.webp",
+    "bbox": [
+      216,
+      120,
+      544,
+      434
+    ],
+    "center": [
+      380.0,
+      277.0
+    ],
+    "size": [
+      328,
+      314
+    ],
+    "bytes": 108768
+  },
+  "eye_l_open": {
+    "file": "layers/eye_l_open.webp",
+    "bbox": [
+      255,
+      253,
+      288,
+      294
+    ],
+    "center": [
+      271.5,
+      273.5
+    ],
+    "size": [
+      33,
+      41
+    ],
+    "bytes": 2200
+  },
+  "eye_r_open": {
+    "file": "layers/eye_r_open.webp",
+    "bbox": [
+      396,
+      273,
+      431,
+      320
+    ],
+    "center": [
+      413.5,
+      296.5
+    ],
+    "size": [
+      35,
+      47
+    ],
+    "bytes": 2776
+  },
+  "eye_l_closed": {
+    "file": "layers/eye_l_closed.webp",
+    "bbox": [
+      243,
+      256,
+      286,
+      285
+    ],
+    "center": [
+      264.5,
+      270.5
+    ],
+    "size": [
+      43,
+      29
+    ],
+    "bytes": 1640
+  },
+  "eye_r_closed": {
+    "file": "layers/eye_r_closed.webp",
+    "bbox": [
+      392,
+      278,
+      442,
+      309
+    ],
+    "center": [
+      417.0,
+      293.5
+    ],
+    "size": [
+      50,
+      31
+    ],
+    "bytes": 1712
+  },
+  "mouth_closed": {
+    "file": "layers/mouth_closed.webp",
+    "bbox": [
+      150,
+      279,
+      362,
+      392
+    ],
+    "center": [
+      256.0,
+      335.5
+    ],
+    "size": [
+      212,
+      113
+    ],
+    "bytes": 27728
+  },
+  "mouth_open": {
+    "file": "layers/mouth_open.webp",
+    "bbox": [
+      150,
+      278,
+      375,
+      460
+    ],
+    "center": [
+      262.5,
+      369.0
+    ],
+    "size": [
+      225,
+      182
+    ],
+    "bytes": 40746
+  }
+}

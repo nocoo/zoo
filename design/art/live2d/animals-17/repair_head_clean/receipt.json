@@ -1,0 +1,12 @@
+{
+  "pass": "repair_head_clean",
+  "layers": [
+    {
+      "file": "layer_00.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1763493
+    }
+  ]
+}

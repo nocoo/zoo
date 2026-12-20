@@ -1,0 +1,13 @@
+{
+  "pass": "repair_tail_underlap",
+  "note": "Deterministic Pillow fur-underlap extension strictly behind head+body silhouette using raw NB3 tail pixels",
+  "layers": [
+    {
+      "file": "layer_00.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 512856
+    }
+  ]
+}

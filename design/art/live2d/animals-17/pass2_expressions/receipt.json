@@ -1,0 +1,33 @@
+{
+  "pass": "pass2_expressions",
+  "layers": [
+    {
+      "file": "layer_00.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1563937
+    },
+    {
+      "file": "layer_01.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1706811
+    },
+    {
+      "file": "layer_02.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1816096
+    },
+    {
+      "file": "layer_03.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1834793
+    }
+  ]
+}

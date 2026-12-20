@@ -58,10 +58,13 @@ function stepSpring(s: Spring, target: number, stiffness: number, damping: numbe
 function resolveMoteOrigin(rig: Live2DRig): Point {
   if (rig.moteOrigin) return rig.moteOrigin;
   if (rig.pivots.mane) return rig.pivots.mane;
-  return {
-    x: (rig.pivots.eyeL.x + rig.pivots.eyeR.x) / 2,
-    y: (rig.pivots.eyeL.y + rig.pivots.eyeR.y) / 2,
-  };
+  if (rig.pivots.eyeR) {
+    return {
+      x: (rig.pivots.eyeL.x + rig.pivots.eyeR.x) / 2,
+      y: (rig.pivots.eyeL.y + rig.pivots.eyeR.y) / 2,
+    };
+  }
+  return rig.pivots.eyeL;
 }
 
 type LoadedSprites = Partial<Record<Live2DLayerKey, HTMLImageElement>>;
@@ -235,19 +238,13 @@ export function Live2DStage({
         const eyeROpenSprite = sprites.eye_r_open;
         const eyeLClosedSprite = sprites.eye_l_closed;
         const eyeRClosedSprite = sprites.eye_r_closed;
-        if (
-          !bodySprite ||
-          !headCleanSprite ||
-          !eyeLOpenSprite ||
-          !eyeROpenSprite ||
-          !eyeLClosedSprite ||
-          !eyeRClosedSprite
-        ) {
+        if (!bodySprite || !headCleanSprite || !eyeLOpenSprite || !eyeLClosedSprite) {
           return;
         }
         setReady(true);
 
         const frontPropAttach = rig.frontPropAttach ?? "head";
+        const earAttach = rig.earAttach ?? "head";
         const earAmp = rig.earAmplitude ?? 1;
         const tailAmp = rig.tailAmplitude ?? 1;
         const showCatchlight = rig.eyeCatchlight !== false;
@@ -469,6 +466,33 @@ export function Live2DStage({
             ctx.drawImage(bodySprite, 0, 0);
             ctx.restore();
 
+            // 2b. Body-attached wings / flippers (e.g. penguin flippers, owl/butterfly wings)
+            if (earAttach === "body") {
+              const wingIdle = Math.sin(t * 2.4) * 0.06 * motionScale;
+              if (sprites.ear_l && pivots.earL) {
+                const dx = (pivots.earL.x - pivots.body.x) * (bodyScaleX - 1);
+                const dy = (pivots.earL.y - pivots.body.y) * (bodyScaleY - 1);
+                ctx.save();
+                ctx.translate(dx, dy);
+                ctx.translate(pivots.earL.x, pivots.earL.y);
+                ctx.rotate((wingIdle + st.earLRot.x * 0.14) * earAmp);
+                ctx.translate(-pivots.earL.x, -pivots.earL.y);
+                ctx.drawImage(sprites.ear_l, 0, 0);
+                ctx.restore();
+              }
+              if (sprites.ear_r && pivots.earR) {
+                const dx = (pivots.earR.x - pivots.body.x) * (bodyScaleX - 1);
+                const dy = (pivots.earR.y - pivots.body.y) * (bodyScaleY - 1);
+                ctx.save();
+                ctx.translate(dx, dy);
+                ctx.translate(pivots.earR.x, pivots.earR.y);
+                ctx.rotate((-wingIdle + st.earRRot.x * 0.14) * earAmp);
+                ctx.translate(-pivots.earR.x, -pivots.earR.y);
+                ctx.drawImage(sprites.ear_r, 0, 0);
+                ctx.restore();
+              }
+            }
+
             // 3. Body-attached front prop (e.g. panda bamboo)
             if (sprites.front_prop && pivots.frontProp && frontPropAttach === "body") {
               const propIdle =
@@ -508,8 +532,8 @@ export function Live2DStage({
             ctx.rotate(headRot);
             ctx.translate(-pivots.neck.x, -pivots.neck.y);
 
-            // Ears
-            if (sprites.ear_l && pivots.earL) {
+            // Ears (head-attached)
+            if (earAttach !== "body" && sprites.ear_l && pivots.earL) {
               ctx.save();
               ctx.translate(-hx * 7, -hy * 4);
               ctx.translate(pivots.earL.x, pivots.earL.y);
@@ -519,7 +543,7 @@ export function Live2DStage({
               ctx.restore();
             }
 
-            if (sprites.ear_r && pivots.earR) {
+            if (earAttach !== "body" && sprites.ear_r && pivots.earR) {
               ctx.save();
               ctx.translate(-hx * 7, -hy * 4);
               ctx.translate(pivots.earR.x, pivots.earR.y);
@@ -537,10 +561,17 @@ export function Live2DStage({
 
             // Eyes
             const blink = Math.max(st.blinkVal, actionBlink);
-            for (const side of [
+            const eyeSides: { open: HTMLImageElement; closed: HTMLImageElement; pivot: Point }[] = [
               { open: eyeLOpenSprite, closed: eyeLClosedSprite, pivot: pivots.eyeL },
-              { open: eyeROpenSprite, closed: eyeRClosedSprite, pivot: pivots.eyeR },
-            ]) {
+            ];
+            if (eyeROpenSprite && eyeRClosedSprite && pivots.eyeR) {
+              eyeSides.push({
+                open: eyeROpenSprite,
+                closed: eyeRClosedSprite,
+                pivot: pivots.eyeR,
+              });
+            }
+            for (const side of eyeSides) {
               ctx.save();
               ctx.translate(hx * 16, hy * 11);
               if (blink < 0.65) {

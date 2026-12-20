@@ -1,0 +1,79 @@
+{
+  "id": "animals-09",
+  "split_x": 470,
+  "alpha_thresh": 8,
+  "total_webp_bytes": 673720,
+  "pass1": {
+    "pass": "pass1_structure",
+    "layers": [
+      {
+        "file": "layer_00.png",
+        "width": 1024,
+        "height": 1024,
+        "color_type": 6,
+        "bytes": 1856372
+      },
+      {
+        "file": "layer_01.png",
+        "width": 1024,
+        "height": 1024,
+        "color_type": 6,
+        "bytes": 1759826
+      },
+      {
+        "file": "layer_02.png",
+        "width": 1024,
+        "height": 1024,
+        "color_type": 6,
+        "bytes": 1696197
+      },
+      {
+        "file": "layer_03.png",
+        "width": 1024,
+        "height": 1024,
+        "color_type": 6,
+        "bytes": 1737964
+      },
+      {
+        "file": "layer_04.png",
+        "width": 1024,
+        "height": 1024,
+        "color_type": 6,
+        "bytes": 1913731
+      }
+    ]
+  },
+  "pass2": {
+    "pass": "pass2_expressions",
+    "layers": [
+      {
+        "file": "layer_00.png",
+        "width": 1024,
+        "height": 1024,
+        "color_type": 6,
+        "bytes": 1678056
+      },
+      {
+        "file": "layer_01.png",
+        "width": 1024,
+        "height": 1024,
+        "color_type": 6,
+        "bytes": 1427607
+      },
+      {
+        "file": "layer_02.png",
+        "width": 1024,
+        "height": 1024,
+        "color_type": 6,
+        "bytes": 1550188
+      },
+      {
+        "file": "layer_03.png",
+        "width": 1024,
+        "height": 1024,
+        "color_type": 6,
+        "bytes": 1671665
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "pass": "pass2_expressions",
+  "layers": [
+    {
+      "file": "layer_00.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1642949,
+      "source_pass": "pass2a"
+    },
+    {
+      "file": "layer_01.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1516266,
+      "source_pass": "pass2a"
+    },
+    {
+      "file": "layer_02.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1800468,
+      "source_pass": "pass2b"
+    },
+    {
+      "file": "layer_03.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1751828,
+      "source_pass": "pass2b"
+    }
+  ]
+}

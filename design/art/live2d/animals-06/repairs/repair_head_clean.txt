@@ -1,0 +1,26 @@
+Edit this exact 1024x1024 square storybook illustration IN PLACE to isolate ONLY the grey tabby cat's expressionless head (`head_clean`) on a 100% pure transparent RGBA background (alpha = 0).
+
+CRITICAL STRICT PIXEL-LOCK RULE (DO NOT ZOOM OR SCALE):
+- Keep the exact same 1:1 canvas framing, scale, and pixel coordinates as the input image. Do NOT zoom in, enlarge, crop, or recenter the head!
+- The cat's head MUST stay at its exact original size in the upper-middle area of the canvas (just like erasing the rest of the image in Photoshop without moving or resizing the layer).
+- The entire lower half of the canvas (where the seated body and paws were) MUST remain completely empty transparent space (alpha = 0). The top corners (where the ears were) and bottom-left (where the tail was) MUST remain completely empty transparent space (alpha = 0).
+
+WHAT TO KEEP (exact 1:1 pixel match to original):
+- The round grey tabby head shape and gouache fur texture
+- The 3 dark-grey vertical forehead stripes and dark-grey side cheek stripes
+- The two tiny dark curved eyebrows
+- The cream triangular lower face/muzzle
+- The small dark-brown triangular nose
+- The two soft coral-pink round blush cheeks
+- All 6 thin dark whisker lines (3 extending left, 3 extending right)
+
+WHAT TO ERASE COMPLETELY TO PURE TRANSPARENT (alpha = 0):
+- Erase the cream background completely (zero halo)
+- Erase both pointed ears cleanly along the curved top contour of the head
+- Erase the entire seated body, chest, paws, and tail cleanly along the curved bottom chin contour of the head
+
+WHAT TO INPAINT SMOOTHLY ON THE FACE:
+- Remove BOTH black oval eyes and smoothly fill with matching grey tabby gouache fur grain (zero dark smudges)
+- Remove the dark W-shaped smile mouth below the nose and smoothly fill with matching soft cream gouache fur grain (zero mouth ghosts)
+
+Output EXACTLY 1 transparent RGBA PNG image.

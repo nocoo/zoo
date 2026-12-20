@@ -1,0 +1,13 @@
+{
+  "pass": "repair_body_dome",
+  "method": "deterministic convex neck-dome alpha mask on pass1_structure/layer_00.png (preserving curved shell border x>=354..382, foot y>=586, dome x=174..348 y>=494)",
+  "layers": [
+    {
+      "file": "layer_00.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1813690
+    }
+  ]
+}
