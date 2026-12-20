@@ -221,7 +221,7 @@ jobs:
         env:
           ZOO_SKIP_MEDIA_BYTES: "1"
         run: |
-          bun run check
+          bun run check:assets
           bun scripts/check-audio-player.ts
           python3 scripts/check-audio-schedule.py
       - name: Record tested SHA

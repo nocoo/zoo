@@ -52,6 +52,7 @@ Use Bun 1.5.0 and Node.js 26.15.1 (`cf` CLI and `check:live` still require Node)
 bun install --frozen-lockfile
 bun run dev
 bun run check
+bun run check:assets
 bun run build
 bun run build:mac
 ```
@@ -82,6 +83,7 @@ bun run format
 bun run lint
 bun run typecheck
 bun run check
+bun run check:assets
 bun run build
 bun scripts/check-pwa.mjs
 bun scripts/check-audio-player.ts

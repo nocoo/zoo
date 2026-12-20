@@ -52,6 +52,7 @@ Zoo 是一个静态网页应用，用纸感卡通插画帮助孩子认识身边�
 bun install --frozen-lockfile
 bun run dev
 bun run check
+bun run check:assets
 bun run build
 bun run build:mac
 ```
@@ -82,6 +83,7 @@ bun run format
 bun run lint
 bun run typecheck
 bun run check
+bun run check:assets
 bun run build
 bun scripts/check-pwa.mjs
 bun scripts/check-audio-player.ts
