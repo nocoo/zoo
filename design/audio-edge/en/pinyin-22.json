@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Teapot. Curl and puff softly for ch, like a cozy blue ceramic teapot.",
+  "rate": "+0%",
+  "sha256": "6e736acbf97feb9cca661f3db32edc755a583af1ab3645c6114de27e3af2fd2b",
+  "bytes": 38880
+}

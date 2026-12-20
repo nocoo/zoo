@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "un。圆嘴收前鼻读 un，圆圆的小车轮咕噜噜往前滚。",
+  "rate": "+10%",
+  "sha256": "121303d75498e07f546011b694246a7a516f3eb8cb921f5d3166655757098edd",
+  "bytes": 32112
+}

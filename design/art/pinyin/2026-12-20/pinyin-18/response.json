@@ -1,0 +1,17 @@
+{
+  "status": "succeeded",
+  "finishedAt": "2026-12-20T02:47:40.074441+00:00",
+  "provider": "magpie",
+  "model": "group/gpt-image",
+  "pinyin": "j",
+  "object": "小剪刀",
+  "output": {
+    "path": "raw/generated.png",
+    "width": 2048,
+    "height": 1792,
+    "bytes": 3690858,
+    "sha256": "ae51388b311daedeb71f6a8800bcb5c5a82d68c55f1ab9b5f1c8ac578e501adb",
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true
+  }
+}

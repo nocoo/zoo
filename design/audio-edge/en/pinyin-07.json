@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Rattle drum. Tap your lips together for b, like shaking a cheerful rattle drum.",
+  "rate": "+0%",
+  "sha256": "bc20620a4b0140aba2deef06dcc587e4cb8306327ed36a8aa14675f6339585eb",
+  "bytes": 37008
+}

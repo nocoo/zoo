@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "u。小嘴圆圆往前嘟读 u，红屋顶的小木屋真温暖。",
+  "rate": "+10%",
+  "sha256": "4f5e9ceca9278163381adba678450cf182332da3d4b52aebf1c3d6477939e7f7",
+  "bytes": 31968
+}

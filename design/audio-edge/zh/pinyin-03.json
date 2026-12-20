@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "e。扁扁嘴巴读 e，圆圆的绿荷叶轻轻飘在水面上。",
+  "rate": "+10%",
+  "sha256": "7f5ccb1857940c914033aff4d3a57df6db3353d953501f7110a8cfdb66c92f96",
+  "bytes": 32112
+}

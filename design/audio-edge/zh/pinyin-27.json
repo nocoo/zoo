@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "s。平舌轻轻吹口气读 s，在树林里捡到棕色小松果。",
+  "rate": "+10%",
+  "sha256": "8eee41233ca9abe5322c3984a107d43edabb50eb76bc6f9aa784bf0cca578979",
+  "bytes": 36288
+}

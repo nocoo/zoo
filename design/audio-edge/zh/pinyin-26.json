@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "c。平舌轻轻送口气读 c，提着竹编小菜篮去买菜。",
+  "rate": "+10%",
+  "sha256": "1fcf950ac27f6facd75f2037e3ea9cbec66b139aae06602b3f9b1b950e611940",
+  "bytes": 33552
+}

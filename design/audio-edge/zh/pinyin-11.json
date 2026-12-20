@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "d。舌尖轻轻点一点读 d，圆圆的红灯笼挂高高。",
+  "rate": "+10%",
+  "sha256": "cebca53da851906bde20923eda4d52589c0e9059b79f877560f85ac3119d2d5c",
+  "bytes": 29952
+}

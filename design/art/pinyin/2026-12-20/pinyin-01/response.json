@@ -1,0 +1,17 @@
+{
+  "status": "succeeded",
+  "finishedAt": "2026-12-20T02:47:40.074441+00:00",
+  "provider": "magpie",
+  "model": "group/gpt-image",
+  "pinyin": "a",
+  "object": "小喇叭",
+  "output": {
+    "path": "raw/generated.png",
+    "width": 2048,
+    "height": 1792,
+    "bytes": 3828918,
+    "sha256": "c0e4c29da61eb09d80db37942219cf3f4e3f68a368c343e6a165ab4ba621f4d7",
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Sapling. Whisper with a curled tongue for sh, like a young green sapling.",
+  "rate": "+0%",
+  "sha256": "43a198e52d6590616e5b41ade8cd7b18c726ec2510c6ae6e0b306618f367602a",
+  "bytes": 35856
+}

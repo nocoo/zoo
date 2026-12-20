@@ -1,0 +1,204 @@
+{
+  "images": {
+    "pinyin-01": {
+      "image": "/art/pinyin/pinyin-01-thumb.webp?v=0e46d12fed1d9103",
+      "imageLarge": "/art/pinyin/pinyin-01-full.webp?v=6cd1579d200d6cba"
+    },
+    "pinyin-02": {
+      "image": "/art/pinyin/pinyin-02-thumb.webp?v=5a465f4a59d290db",
+      "imageLarge": "/art/pinyin/pinyin-02-full.webp?v=bcfe98b4af4f25bf"
+    },
+    "pinyin-03": {
+      "image": "/art/pinyin/pinyin-03-thumb.webp?v=4faa7fe040738e04",
+      "imageLarge": "/art/pinyin/pinyin-03-full.webp?v=84aeeaa1f1b9cea4"
+    },
+    "pinyin-04": {
+      "image": "/art/pinyin/pinyin-04-thumb.webp?v=3bf2d9b3bbc9cce2",
+      "imageLarge": "/art/pinyin/pinyin-04-full.webp?v=30d85ec37b36f9d3"
+    },
+    "pinyin-05": {
+      "image": "/art/pinyin/pinyin-05-thumb.webp?v=c419db3bd18ac349",
+      "imageLarge": "/art/pinyin/pinyin-05-full.webp?v=1286b369a9a39f1a"
+    },
+    "pinyin-06": {
+      "image": "/art/pinyin/pinyin-06-thumb.webp?v=14234b61e1eed9ea",
+      "imageLarge": "/art/pinyin/pinyin-06-full.webp?v=df20d8a4fbeec315"
+    },
+    "pinyin-07": {
+      "image": "/art/pinyin/pinyin-07-thumb.webp?v=ad02da0606e99776",
+      "imageLarge": "/art/pinyin/pinyin-07-full.webp?v=1c902e64c2b85a2e"
+    },
+    "pinyin-08": {
+      "image": "/art/pinyin/pinyin-08-thumb.webp?v=0aed79afcb1d0d21",
+      "imageLarge": "/art/pinyin/pinyin-08-full.webp?v=3a3e995896333523"
+    },
+    "pinyin-09": {
+      "image": "/art/pinyin/pinyin-09-thumb.webp?v=6c1c96ea82e741a5",
+      "imageLarge": "/art/pinyin/pinyin-09-full.webp?v=c6caf1691b81cbd8"
+    },
+    "pinyin-10": {
+      "image": "/art/pinyin/pinyin-10-thumb.webp?v=f78a84f5661d6108",
+      "imageLarge": "/art/pinyin/pinyin-10-full.webp?v=01e6d75fc6c12b27"
+    },
+    "pinyin-11": {
+      "image": "/art/pinyin/pinyin-11-thumb.webp?v=5d6de2e9cf188c59",
+      "imageLarge": "/art/pinyin/pinyin-11-full.webp?v=3dc3cbcb9f2f0bb9"
+    },
+    "pinyin-12": {
+      "image": "/art/pinyin/pinyin-12-thumb.webp?v=aa48fe0f09c726f1",
+      "imageLarge": "/art/pinyin/pinyin-12-full.webp?v=b9bf073a512ca3c4"
+    },
+    "pinyin-13": {
+      "image": "/art/pinyin/pinyin-13-thumb.webp?v=df44a3c61953742f",
+      "imageLarge": "/art/pinyin/pinyin-13-full.webp?v=e1f9a369a6784c3d"
+    },
+    "pinyin-14": {
+      "image": "/art/pinyin/pinyin-14-thumb.webp?v=525c21731696b94b",
+      "imageLarge": "/art/pinyin/pinyin-14-full.webp?v=e7ba97eb4a3b449c"
+    },
+    "pinyin-15": {
+      "image": "/art/pinyin/pinyin-15-thumb.webp?v=24557a374a5ab6fa",
+      "imageLarge": "/art/pinyin/pinyin-15-full.webp?v=4442526f4934e6b0"
+    },
+    "pinyin-16": {
+      "image": "/art/pinyin/pinyin-16-thumb.webp?v=802d107104bf6a11",
+      "imageLarge": "/art/pinyin/pinyin-16-full.webp?v=fd204f7659b3a2ee"
+    },
+    "pinyin-17": {
+      "image": "/art/pinyin/pinyin-17-thumb.webp?v=7cbbfbdacc1a96e2",
+      "imageLarge": "/art/pinyin/pinyin-17-full.webp?v=edf12ed0aa0e3bea"
+    },
+    "pinyin-18": {
+      "image": "/art/pinyin/pinyin-18-thumb.webp?v=e98ca36aeb878cb3",
+      "imageLarge": "/art/pinyin/pinyin-18-full.webp?v=49a66d09be5a8323"
+    },
+    "pinyin-19": {
+      "image": "/art/pinyin/pinyin-19-thumb.webp?v=d9f67c8fd70e7171",
+      "imageLarge": "/art/pinyin/pinyin-19-full.webp?v=9493dc7066e6b7ca"
+    },
+    "pinyin-20": {
+      "image": "/art/pinyin/pinyin-20-thumb.webp?v=7a7d92aab73708ba",
+      "imageLarge": "/art/pinyin/pinyin-20-full.webp?v=dd359a8eebbca60b"
+    },
+    "pinyin-21": {
+      "image": "/art/pinyin/pinyin-21-thumb.webp?v=9bf2b1b418be26f5",
+      "imageLarge": "/art/pinyin/pinyin-21-full.webp?v=53e880518abf84c3"
+    },
+    "pinyin-22": {
+      "image": "/art/pinyin/pinyin-22-thumb.webp?v=764ef4b925339b1c",
+      "imageLarge": "/art/pinyin/pinyin-22-full.webp?v=82de4b25a36866fc"
+    },
+    "pinyin-23": {
+      "image": "/art/pinyin/pinyin-23-thumb.webp?v=0d562d24ce71b703",
+      "imageLarge": "/art/pinyin/pinyin-23-full.webp?v=9cab1477060ff23f"
+    },
+    "pinyin-24": {
+      "image": "/art/pinyin/pinyin-24-thumb.webp?v=ce3ed3ab630fb538",
+      "imageLarge": "/art/pinyin/pinyin-24-full.webp?v=c7c05b04c2e8a10f"
+    },
+    "pinyin-25": {
+      "image": "/art/pinyin/pinyin-25-thumb.webp?v=4a5f89fb2d4aa2ec",
+      "imageLarge": "/art/pinyin/pinyin-25-full.webp?v=58b9971726fa1839"
+    },
+    "pinyin-26": {
+      "image": "/art/pinyin/pinyin-26-thumb.webp?v=4778adb8d6d4420e",
+      "imageLarge": "/art/pinyin/pinyin-26-full.webp?v=5e56f4050efffd5b"
+    },
+    "pinyin-27": {
+      "image": "/art/pinyin/pinyin-27-thumb.webp?v=4aed7096d3635998",
+      "imageLarge": "/art/pinyin/pinyin-27-full.webp?v=c3792a6bd3c2c712"
+    },
+    "pinyin-28": {
+      "image": "/art/pinyin/pinyin-28-thumb.webp?v=1676f757293804b6",
+      "imageLarge": "/art/pinyin/pinyin-28-full.webp?v=836c97930b64f338"
+    },
+    "pinyin-29": {
+      "image": "/art/pinyin/pinyin-29-thumb.webp?v=ae31f8ffe73d0275",
+      "imageLarge": "/art/pinyin/pinyin-29-full.webp?v=b03984a6ea452f13"
+    },
+    "pinyin-30": {
+      "image": "/art/pinyin/pinyin-30-thumb.webp?v=26191bb51e537a28",
+      "imageLarge": "/art/pinyin/pinyin-30-full.webp?v=a41581bef9ceeaff"
+    },
+    "pinyin-31": {
+      "image": "/art/pinyin/pinyin-31-thumb.webp?v=cd4189c8aae244be",
+      "imageLarge": "/art/pinyin/pinyin-31-full.webp?v=92b6763b49b26549"
+    },
+    "pinyin-32": {
+      "image": "/art/pinyin/pinyin-32-thumb.webp?v=d906518e038387cb",
+      "imageLarge": "/art/pinyin/pinyin-32-full.webp?v=aa1d6c51a412ec8b"
+    },
+    "pinyin-33": {
+      "image": "/art/pinyin/pinyin-33-thumb.webp?v=99509e6a014a3ad8",
+      "imageLarge": "/art/pinyin/pinyin-33-full.webp?v=9240607969eae98d"
+    },
+    "pinyin-34": {
+      "image": "/art/pinyin/pinyin-34-thumb.webp?v=c9b29653149281f0",
+      "imageLarge": "/art/pinyin/pinyin-34-full.webp?v=2d4dc520d2388dbd"
+    },
+    "pinyin-35": {
+      "image": "/art/pinyin/pinyin-35-thumb.webp?v=d7b12bcdc67876f9",
+      "imageLarge": "/art/pinyin/pinyin-35-full.webp?v=c3381be245ae7ae8"
+    },
+    "pinyin-36": {
+      "image": "/art/pinyin/pinyin-36-thumb.webp?v=529ab63cc133a2fd",
+      "imageLarge": "/art/pinyin/pinyin-36-full.webp?v=cff9541851ada114"
+    },
+    "pinyin-37": {
+      "image": "/art/pinyin/pinyin-37-thumb.webp?v=5ff12ea80e94d310",
+      "imageLarge": "/art/pinyin/pinyin-37-full.webp?v=da4c310d5964b8ea"
+    },
+    "pinyin-38": {
+      "image": "/art/pinyin/pinyin-38-thumb.webp?v=e6f73ac5527f6f92",
+      "imageLarge": "/art/pinyin/pinyin-38-full.webp?v=98963e08fee4ce46"
+    },
+    "pinyin-39": {
+      "image": "/art/pinyin/pinyin-39-thumb.webp?v=3b2578053278589f",
+      "imageLarge": "/art/pinyin/pinyin-39-full.webp?v=83c782f0769617b3"
+    },
+    "pinyin-40": {
+      "image": "/art/pinyin/pinyin-40-thumb.webp?v=0fbdde0e1dfc0f42",
+      "imageLarge": "/art/pinyin/pinyin-40-full.webp?v=afa2fb88c055b5ae"
+    },
+    "pinyin-41": {
+      "image": "/art/pinyin/pinyin-41-thumb.webp?v=af60822a8423658c",
+      "imageLarge": "/art/pinyin/pinyin-41-full.webp?v=e9ba45a5c4308a33"
+    },
+    "pinyin-42": {
+      "image": "/art/pinyin/pinyin-42-thumb.webp?v=ea777c8ab7bacbfa",
+      "imageLarge": "/art/pinyin/pinyin-42-full.webp?v=b64eb8a3e3fa1041"
+    },
+    "pinyin-43": {
+      "image": "/art/pinyin/pinyin-43-thumb.webp?v=54a76a00acf61f06",
+      "imageLarge": "/art/pinyin/pinyin-43-full.webp?v=62c39c7f09940bc3"
+    },
+    "pinyin-44": {
+      "image": "/art/pinyin/pinyin-44-thumb.webp?v=1fddbb2f468b2bd4",
+      "imageLarge": "/art/pinyin/pinyin-44-full.webp?v=fb376311d37225bd"
+    },
+    "pinyin-45": {
+      "image": "/art/pinyin/pinyin-45-thumb.webp?v=9a31e2dc789fd83d",
+      "imageLarge": "/art/pinyin/pinyin-45-full.webp?v=36a8a72d6e0e3f48"
+    },
+    "pinyin-46": {
+      "image": "/art/pinyin/pinyin-46-thumb.webp?v=962c4df05bfdd8a8",
+      "imageLarge": "/art/pinyin/pinyin-46-full.webp?v=fa2866356d60338d"
+    },
+    "pinyin-47": {
+      "image": "/art/pinyin/pinyin-47-thumb.webp?v=a089eb4778e2bb8a",
+      "imageLarge": "/art/pinyin/pinyin-47-full.webp?v=443f948ff65c794d"
+    },
+    "pinyin-48": {
+      "image": "/art/pinyin/pinyin-48-thumb.webp?v=62877afe5ee02869",
+      "imageLarge": "/art/pinyin/pinyin-48-full.webp?v=9969545887cfc56c"
+    },
+    "pinyin-49": {
+      "image": "/art/pinyin/pinyin-49-thumb.webp?v=218fe4e9fe3f6dc5",
+      "imageLarge": "/art/pinyin/pinyin-49-full.webp?v=8902de98806e9648"
+    },
+    "pinyin-50": {
+      "image": "/art/pinyin/pinyin-50-thumb.webp?v=e8d9542e75ff8c6a",
+      "imageLarge": "/art/pinyin/pinyin-50-full.webp?v=a00ea00d67f2ee8d"
+    }
+  }
+}

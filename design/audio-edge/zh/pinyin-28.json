@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "y。轻轻读 y，木头小衣架像个张开手臂的小丫。",
+  "rate": "+10%",
+  "sha256": "084c3b9c5ba4296400c6d5fed80a545d71f6cb84e082ec433f5a82755289a6e4",
+  "bytes": 29520
+}

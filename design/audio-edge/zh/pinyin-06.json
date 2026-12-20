@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "ü。撮起小嘴读 ü，头上两点像雨滴，穿上可爱黄雨衣。",
+  "rate": "+10%",
+  "sha256": "93687d14761a8ff0084fef8e1ce03d1ebbca4471f321940bfaeeed352bb05e8f",
+  "bytes": 27936
+}

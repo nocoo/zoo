@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "m。闭上小嘴哼一哼读 m，骑上小木马摇呀摇。",
+  "rate": "+10%",
+  "sha256": "066485cd4d2a9b68d59fcba542f3afbbbd8ca52996359899eb7630f02d01e50f",
+  "bytes": 28944
+}

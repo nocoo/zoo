@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Watering can. Puff a gentle breath for p, like sprinkling water from a watering can.",
+  "rate": "+0%",
+  "sha256": "e8dd24106b65b0484dc4275c92f2465401273609c847f323fe0d36a3bc8e3e6a",
+  "bytes": 39456
+}

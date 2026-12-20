@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Spinning top. Give a light puff for t, like a colorful wooden spinning top.",
+  "rate": "+0%",
+  "sha256": "e8ed0b1ff0fbc852a17cdb778035f12400777fce2856d215214943750234d5d4",
+  "bytes": 36000
+}

@@ -5,6 +5,7 @@ import { pictures } from "../src/content.ts";
 import { expansionCategories } from "../src/expansion.ts";
 import { additionCategories } from "../src/additions.ts";
 import { foundationCategories } from "../src/foundations.ts";
+import { pinyinCategories } from "../src/pinyin.ts";
 
 const expected = [
   {
@@ -105,7 +106,7 @@ const expected = [
   },
 ] as const;
 
-assert.equal(pictures.length, 360);
+assert.equal(pictures.length, 410);
 assert.equal(expansionCategories.length, expected.length);
 
 const expansionCards = expansionCategories.flatMap((category) => category.cards);
@@ -160,6 +161,8 @@ const additionIds = additionCategories.flatMap((category) => category.cards.map(
 const foundationIds = foundationCategories.flatMap((category) =>
   category.cards.map((card) => card.id),
 );
+const pinyinIds = pinyinCategories.flatMap((category) => category.cards.map((card) => card.id));
+assert.equal(pinyinIds.length, 50);
 assert.equal(additionIds.length, 82);
 assert.equal(new Set(additionIds).size, 82);
 const additionArt = JSON.parse(readFileSync("src/additions-art.json", "utf8")).images;
@@ -176,7 +179,8 @@ const legacy = pictures.filter(
   (picture) =>
     !expansionIds.includes(picture.id) &&
     !additionIds.includes(picture.id) &&
-    !foundationIds.includes(picture.id),
+    !foundationIds.includes(picture.id) &&
+    !pinyinIds.includes(picture.id),
 );
 assert.equal(legacy.length, 176);
 const legacyIds = new Set(legacy.map((picture) => picture.id));

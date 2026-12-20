@@ -2,11 +2,13 @@ import { englishLabel, englishNumber } from "./english.ts";
 import { expansionCategories } from "./expansion.ts";
 import { additionCategories } from "./additions.ts";
 import { foundationCategories } from "./foundations.ts";
+import { pinyinCategories } from "./pinyin.ts";
 
 export type CategoryId =
   | "animals"
   | "numbers"
   | "letters"
+  | "pinyin"
   | "colors"
   | "shapes"
   | "family"
@@ -65,6 +67,14 @@ export const categories: {
     title: "和 ABC 交个朋友吧！",
     hint: "26 个字母，看看大写和小写有什么不同",
     tone: "blue",
+  },
+  {
+    id: "pinyin",
+    name: "学拼音",
+    subtitle: "听声音认拼音",
+    title: "和拼音小伙伴一起张张嘴吧",
+    hint: "从单韵母到声母，和爸爸妈妈慢慢读一读",
+    tone: "peach",
   },
   {
     id: "colors",
@@ -928,6 +938,14 @@ export const pictures: Picture[] = [
       imageLarge: `/art/expansion/${card.id}-full.webp`,
     })),
   ),
+  ...pinyinCategories.flatMap((category) =>
+    category.cards.map((card) => ({
+      ...card,
+      category: category.id,
+      image: `/art/pinyin/${card.id}-thumb.webp`,
+      imageLarge: `/art/pinyin/${card.id}-full.webp`,
+    })),
+  ),
 ];
 
 export const animalGroups = [
@@ -937,4 +955,14 @@ export const animalGroups = [
   "水边伙伴",
   "花园小伙伴",
   "天空飞鸟",
+];
+
+export const pinyinGroups = [
+  "全部拼音",
+  "单韵母",
+  "声母",
+  "复韵母",
+  "前鼻韵母",
+  "后鼻韵母",
+  "整体认读",
 ];

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "f。上牙轻轻碰下唇读 f，吹一口气让小风车转起来。",
+  "rate": "+10%",
+  "sha256": "2a2f3912eed254d8a757f66a870eb37339adc815e70b8f22e1bd8643a66dceaa",
+  "bytes": 35136
+}

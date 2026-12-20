@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "eng。轻收后鼻读 eng，钻进条纹小帐篷玩躲猫猫。",
+  "rate": "+10%",
+  "sha256": "5cfb2c287bd6b9be0242ff4f8800a11a16afea884c1ab497a7110e627fb8fd36",
+  "bytes": 30240
+}

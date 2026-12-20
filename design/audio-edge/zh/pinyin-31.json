@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "ei。从 e 滑到 i 读 ei，枝头开出两朵小红梅花。",
+  "rate": "+10%",
+  "sha256": "24ab86586b1c9f8059f67565bd304fc960216ee68668fe2ffd782d41da94dc05",
+  "bytes": 30816
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Slide. Breathe out warmly for h, like gliding down a playground slide.",
+  "rate": "+0%",
+  "sha256": "2faf8e294f926e1398bce652235b6b59b9c1de176a0e388d494b3df9400b3816",
+  "bytes": 36144
+}

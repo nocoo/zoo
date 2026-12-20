@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "t。舌尖轻轻送口气读 t，彩色小陀螺转圈圈。",
+  "rate": "+10%",
+  "sha256": "0ba0769af9570e98fca41e6686f9c2afb7cdf360d57e574c5a7045597795e93e",
+  "bytes": 31536
+}

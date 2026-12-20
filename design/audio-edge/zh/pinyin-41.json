@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "in。微笑收前鼻读 in，按一按小钢琴发出叮咚声。",
+  "rate": "+10%",
+  "sha256": "01db419f05085b1f162714ff657d8451e247342e22ac212e699abe65489f3295",
+  "bytes": 31248
+}

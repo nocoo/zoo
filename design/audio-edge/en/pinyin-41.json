@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Toy piano. Smile softly into n for in, like pressing keys on a little toy piano.",
+  "rate": "+0%",
+  "sha256": "e9d9994d393a416cae0f5afd4c1ca9ede1cc413208bccee1775a2ec2c16cdb1e",
+  "bytes": 40896
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Rice dumpling. Keep your tongue flat for z, like a triangular green rice dumpling.",
+  "rate": "+0%",
+  "sha256": "f522c75fee03337c0cb51df86b5bdaeec37ac98982ae9ab6b52357779890fb75",
+  "bytes": 38736
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "üe。从 ü 滑到 e 读 üe，金黄圆圆的小月饼香甜可口。",
+  "rate": "+10%",
+  "sha256": "cf74a7174ab37d447152f09777ebaff29d8924a1555181083f913c38daea98a5",
+  "bytes": 31680
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "an。张嘴收前鼻读 an，摇一摇花花小扇子带来凉风。",
+  "rate": "+10%",
+  "sha256": "31ebb1a38b84c5b2f406928cd4c74421e821f4596108b157bf7fabd73fd5e022",
+  "bytes": 31824
+}

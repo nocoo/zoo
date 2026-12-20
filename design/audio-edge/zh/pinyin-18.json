@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "j。嘴角微笑轻声读 j，圆头小剪刀咔嚓咔嚓。",
+  "rate": "+10%",
+  "sha256": "a62d043f2d36520b8d22b9c919a79870dc8bb83c2b39b0260f2f1479a6ea8c7f",
+  "bytes": 31536
+}

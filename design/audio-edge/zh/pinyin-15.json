@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "g。舌根轻轻抬一抬读 g，红红的小汤锅咕嘟咕嘟。",
+  "rate": "+10%",
+  "sha256": "fb58e1a639a8c4a45003c8c8a696fd15b5d5a5c415ca5b8407c46307a1c4f482",
+  "bytes": 32688
+}

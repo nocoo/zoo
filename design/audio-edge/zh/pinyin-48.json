@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "zhi。整体直接读 zhi，折一只展开翅膀的彩色小纸鹤。",
+  "rate": "+10%",
+  "sha256": "a2b0927e1a079082b16303de21e82e4e96e8b2fa7fb07099fa1c24d4f07e04c1",
+  "bytes": 31680
+}

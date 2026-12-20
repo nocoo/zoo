@@ -2,11 +2,15 @@ import type { Picture } from "./content";
 import { expansionCategories } from "./expansion.ts";
 import { additionCategories } from "./additions.ts";
 import { foundationCategories } from "./foundations.ts";
+import { pinyinCategories } from "./pinyin.ts";
 
 const expansionIds = new Set(
-  [...expansionCategories, ...additionCategories, ...foundationCategories].flatMap((category) =>
-    category.cards.map((card) => card.id),
-  ),
+  [
+    ...expansionCategories,
+    ...additionCategories,
+    ...foundationCategories,
+    ...pinyinCategories,
+  ].flatMap((category) => category.cards.map((card) => card.id)),
 );
 
 export function audioTranscript(picture: Picture): string {

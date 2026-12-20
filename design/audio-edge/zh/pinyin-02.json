@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "o。圆圆嘴巴读 o，把小海螺贴在耳边听海风。",
+  "rate": "+10%",
+  "sha256": "e3f80a1e0ce2519307f19548736b217c0265afa0d78c58f26b42453ec7b6806d",
+  "bytes": 28656
+}

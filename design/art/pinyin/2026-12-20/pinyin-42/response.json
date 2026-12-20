@@ -1,0 +1,17 @@
+{
+  "status": "succeeded",
+  "finishedAt": "2026-12-20T02:47:40.074441+00:00",
+  "provider": "magpie",
+  "model": "group/gpt-image",
+  "pinyin": "un",
+  "object": "小车轮",
+  "output": {
+    "path": "raw/generated.png",
+    "width": 2048,
+    "height": 1792,
+    "bytes": 3676448,
+    "sha256": "bfd29766c0b61f39128365b8861c35c55a2cfe088f0e63265385f9fa6206c444",
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true
+  }
+}

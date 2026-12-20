@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "l。舌尖轻轻弹一弹读 l，金色小铃铛叮当响。",
+  "rate": "+10%",
+  "sha256": "50210a380bed3561e3f1675c6b158a6445cacbfba2395ab89cb56b543f7c9323",
+  "bytes": 30672
+}

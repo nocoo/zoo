@@ -33,6 +33,7 @@ if (process.env.ZOO_SKIP_MEDIA_BYTES === "1") {
       "src/expansion-art.json",
       "src/additions-art.json",
       "src/foundations-art.json",
+      "src/pinyin-art.json",
     ]) {
       await copyFile(join(repository, map), join(root, map));
     }

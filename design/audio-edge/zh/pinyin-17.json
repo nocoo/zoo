@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "h。张口轻轻哈口气读 h，哧溜一下滑下小滑梯。",
+  "rate": "+10%",
+  "sha256": "0396de4b2dced7fca3e00e8d1771417bc66aa057192cf8eb577fc89cc28df931",
+  "bytes": 31824
+}

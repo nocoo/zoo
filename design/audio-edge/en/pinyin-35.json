@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Hydrangea. Glide from i to u for iu, like a round cluster of hydrangea blooms.",
+  "rate": "+0%",
+  "sha256": "ed30b845e9589c8053dece6aa8ea934bf0147e1fe7d5e357cc1fdbb3548a6eb6",
+  "bytes": 39312
+}

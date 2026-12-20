@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "ying。整体直接读 ying，粉嫩嫩的五瓣小樱花轻轻飘落。",
+  "rate": "+10%",
+  "sha256": "74095d8c49752d4b2c2522c493e2aa27063072fb540b33b26aaa7c5dc25fd904",
+  "bytes": 32400
+}

@@ -66,7 +66,10 @@ export function useIsland() {
     collection
       ? favorites.includes(p.id)
       : p.category === category &&
-        (category !== "animals" || group === "全部朋友" || p.group === group),
+        ((category !== "animals" && category !== "pinyin") ||
+          group === "全部朋友" ||
+          group === "全部拼音" ||
+          p.group === group),
   );
   const viewerItems = (browseOrder ?? items).filter((picture) => items.includes(picture));
 
@@ -106,7 +109,7 @@ export function useIsland() {
     closePicture();
     setCategory(id);
     setCollection(false);
-    setGroup("全部朋友");
+    setGroup(id === "pinyin" ? "全部拼音" : "全部朋友");
   }
 
   function toggleFavorite(id: string) {

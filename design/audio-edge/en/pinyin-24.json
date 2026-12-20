@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Desk calendar. Roll softly for r, like flipping a little desk calendar each day.",
+  "rate": "+0%",
+  "sha256": "1af06403b540ee602b6132f696340667b9c7cba488b230a59af1d15810f9ad15",
+  "bytes": 39456
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Mittens. Glide from o to u for ou, like a cozy pair of knitted mittens.",
+  "rate": "+0%",
+  "sha256": "a5a6ec0179da3b259e180df0fee65d880e5f51a8f52bce2c3d5d91986c25c1fd",
+  "bytes": 36144
+}

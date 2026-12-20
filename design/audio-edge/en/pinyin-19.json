@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Swing. Send a soft breath for q, like swinging gently on a wooden swing.",
+  "rate": "+0%",
+  "sha256": "c237599a0e9a347cf6eb0489d28511efdfbaedd76398014ed3d10e2d6d4bfca7",
+  "bytes": 36000
+}

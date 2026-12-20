@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "zh。舌尖轻轻卷起来读 zh，绿油油的小竹子一节节长高。",
+  "rate": "+10%",
+  "sha256": "3d22adac10defde7f22722fca002e779fcfcbcd1ad656e79f1242f57e53d7ff7",
+  "bytes": 37728
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "w。圆圆嘴巴读 w，举起小小望远镜看看远处。",
+  "rate": "+10%",
+  "sha256": "3b9dc71cc3328a75144fdc9a50f8200f3ec0f0672a1939131122a22124a19f3f",
+  "bytes": 34704
+}

@@ -1,0 +1,17 @@
+{
+  "status": "succeeded",
+  "finishedAt": "2026-12-20T02:47:40.074441+00:00",
+  "provider": "magpie",
+  "model": "group/gpt-image",
+  "pinyin": "ang",
+  "object": "向日葵",
+  "output": {
+    "path": "raw/generated.png",
+    "width": 2048,
+    "height": 1792,
+    "bytes": 3981032,
+    "sha256": "5c15fabb1b94ae7d42eb0b1521fcfecb263832073d989e12c57a83ea65b09cd1",
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true
+  }
+}

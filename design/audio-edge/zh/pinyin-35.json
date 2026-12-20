@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "iu。从 i 滑到 u 读 iu，圆滚滚的淡蓝色绣球花真好看。",
+  "rate": "+10%",
+  "sha256": "a833c0a4fb8db24a4d639f662c894019be6a9a33c4387a9bb5546263521b0258",
+  "bytes": 34992
+}

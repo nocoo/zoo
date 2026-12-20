@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Jingle bell. Flick your tongue softly for l, like a shiny golden jingle bell.",
+  "rate": "+0%",
+  "sha256": "a41097ccf2b0708786e81ff212e6d1b7a162be88576a20924b1cd0224e336870",
+  "bytes": 37440
+}

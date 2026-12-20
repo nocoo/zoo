@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "k。舌根轻轻呼口气读 k，吹一吹蓝色小口琴。",
+  "rate": "+10%",
+  "sha256": "e4facd439c74906119c7726d60a476d3f5a2cfd642bec2d4b7c2bb9899cc9048",
+  "bytes": 30816
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Red lantern. Tap your tongue lightly for d, like a round red paper lantern.",
+  "rate": "+0%",
+  "sha256": "86efb43f38a626e86445b14b42ceb576b06a2c332c283be82a4031b9ad7cd884",
+  "bytes": 36288
+}

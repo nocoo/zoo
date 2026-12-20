@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Knit scarf. Glide from u to i for ui, like wrapping up in a warm striped scarf.",
+  "rate": "+0%",
+  "sha256": "5e6e02104e27bf38b8aa7ea8ba5672fc4fb9657048a43b1c0f8a1e389e0651d2",
+  "bytes": 39024
+}

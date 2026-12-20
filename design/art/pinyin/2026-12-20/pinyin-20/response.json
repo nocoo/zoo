@@ -1,0 +1,17 @@
+{
+  "status": "succeeded",
+  "finishedAt": "2026-12-20T02:47:40.074441+00:00",
+  "provider": "magpie",
+  "model": "group/gpt-image",
+  "pinyin": "x",
+  "object": "小信封",
+  "output": {
+    "path": "raw/generated.png",
+    "width": 2048,
+    "height": 1792,
+    "bytes": 4466504,
+    "sha256": "63c302d5b7a6cf42f59399afd0962a4f5035a8128c0a53f0e05031378d1f42a2",
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true
+  }
+}

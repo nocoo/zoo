@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "i。牙齿对齐读 i，黄黄的小铅笔直直的像个小竖线。",
+  "rate": "+10%",
+  "sha256": "8ed6be77e4ceac7d976864b00c58a5c11403ac74c677547f8b8850432f7b9c1e",
+  "bytes": 33408
+}

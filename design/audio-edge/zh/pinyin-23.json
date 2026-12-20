@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "sh。卷起舌尖轻轻吹读 sh，嫩绿的小树苗慢慢长大。",
+  "rate": "+10%",
+  "sha256": "ed53223bd9e225def7e3c20032dd49300b5e81d060852eab264d8c62797b7b80",
+  "bytes": 36720
+}

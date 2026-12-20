@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Pinwheel. Blow softly for f, making a colorful paper pinwheel spin around.",
+  "rate": "+0%",
+  "sha256": "6d879285f196d45412be0508cd5b2c51d1095f9dd0291571ed80216a030352f8",
+  "bytes": 37584
+}

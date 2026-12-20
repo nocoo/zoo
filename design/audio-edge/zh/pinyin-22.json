@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "ch。卷起舌尖送口气读 ch，圆圆的小茶壶倒暖茶。",
+  "rate": "+10%",
+  "sha256": "04eba79fc0bbe80e6cee3b6b9882c5109844c4205952174779672a8bc24947cf",
+  "bytes": 34416
+}

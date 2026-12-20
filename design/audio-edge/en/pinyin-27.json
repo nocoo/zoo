@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Pinecone. Hiss softly for s, like a warm brown woodland pinecone.",
+  "rate": "+0%",
+  "sha256": "186e21be23d4c8bc9969d5d19831e6265e993f5c4f8a062ba52371c2e98299eb",
+  "bytes": 34848
+}

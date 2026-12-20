@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "ong。圆嘴收后鼻读 ong，长脖子绿色小恐龙挥挥手。",
+  "rate": "+10%",
+  "sha256": "477c1bc9f649a13ae770995d815ea95fec8c4eec38a34b6df12e5b399e6f5639",
+  "bytes": 31104
+}

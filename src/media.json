@@ -719,7 +719,107 @@
     "/art/hd/weather-19-full.webp": "/art/hd/weather-19-full.webp?v=411e8d63a7bfdc19",
     "/art/hd/weather-19-thumb.webp": "/art/hd/weather-19-thumb.webp?v=91573c2b0cd31424",
     "/art/hd/weather-20-full.webp": "/art/hd/weather-20-full.webp?v=65777d1dd0975706",
-    "/art/hd/weather-20-thumb.webp": "/art/hd/weather-20-thumb.webp?v=626fbfaa2a0d659f"
+    "/art/hd/weather-20-thumb.webp": "/art/hd/weather-20-thumb.webp?v=626fbfaa2a0d659f",
+    "/art/pinyin/pinyin-01-full.webp": "/art/pinyin/pinyin-01-full.webp?v=6cd1579d200d6cba",
+    "/art/pinyin/pinyin-01-thumb.webp": "/art/pinyin/pinyin-01-thumb.webp?v=0e46d12fed1d9103",
+    "/art/pinyin/pinyin-02-full.webp": "/art/pinyin/pinyin-02-full.webp?v=bcfe98b4af4f25bf",
+    "/art/pinyin/pinyin-02-thumb.webp": "/art/pinyin/pinyin-02-thumb.webp?v=5a465f4a59d290db",
+    "/art/pinyin/pinyin-03-full.webp": "/art/pinyin/pinyin-03-full.webp?v=84aeeaa1f1b9cea4",
+    "/art/pinyin/pinyin-03-thumb.webp": "/art/pinyin/pinyin-03-thumb.webp?v=4faa7fe040738e04",
+    "/art/pinyin/pinyin-04-full.webp": "/art/pinyin/pinyin-04-full.webp?v=30d85ec37b36f9d3",
+    "/art/pinyin/pinyin-04-thumb.webp": "/art/pinyin/pinyin-04-thumb.webp?v=3bf2d9b3bbc9cce2",
+    "/art/pinyin/pinyin-05-full.webp": "/art/pinyin/pinyin-05-full.webp?v=1286b369a9a39f1a",
+    "/art/pinyin/pinyin-05-thumb.webp": "/art/pinyin/pinyin-05-thumb.webp?v=c419db3bd18ac349",
+    "/art/pinyin/pinyin-06-full.webp": "/art/pinyin/pinyin-06-full.webp?v=df20d8a4fbeec315",
+    "/art/pinyin/pinyin-06-thumb.webp": "/art/pinyin/pinyin-06-thumb.webp?v=14234b61e1eed9ea",
+    "/art/pinyin/pinyin-07-full.webp": "/art/pinyin/pinyin-07-full.webp?v=1c902e64c2b85a2e",
+    "/art/pinyin/pinyin-07-thumb.webp": "/art/pinyin/pinyin-07-thumb.webp?v=ad02da0606e99776",
+    "/art/pinyin/pinyin-08-full.webp": "/art/pinyin/pinyin-08-full.webp?v=3a3e995896333523",
+    "/art/pinyin/pinyin-08-thumb.webp": "/art/pinyin/pinyin-08-thumb.webp?v=0aed79afcb1d0d21",
+    "/art/pinyin/pinyin-09-full.webp": "/art/pinyin/pinyin-09-full.webp?v=c6caf1691b81cbd8",
+    "/art/pinyin/pinyin-09-thumb.webp": "/art/pinyin/pinyin-09-thumb.webp?v=6c1c96ea82e741a5",
+    "/art/pinyin/pinyin-10-full.webp": "/art/pinyin/pinyin-10-full.webp?v=01e6d75fc6c12b27",
+    "/art/pinyin/pinyin-10-thumb.webp": "/art/pinyin/pinyin-10-thumb.webp?v=f78a84f5661d6108",
+    "/art/pinyin/pinyin-11-full.webp": "/art/pinyin/pinyin-11-full.webp?v=3dc3cbcb9f2f0bb9",
+    "/art/pinyin/pinyin-11-thumb.webp": "/art/pinyin/pinyin-11-thumb.webp?v=5d6de2e9cf188c59",
+    "/art/pinyin/pinyin-12-full.webp": "/art/pinyin/pinyin-12-full.webp?v=b9bf073a512ca3c4",
+    "/art/pinyin/pinyin-12-thumb.webp": "/art/pinyin/pinyin-12-thumb.webp?v=aa48fe0f09c726f1",
+    "/art/pinyin/pinyin-13-full.webp": "/art/pinyin/pinyin-13-full.webp?v=e1f9a369a6784c3d",
+    "/art/pinyin/pinyin-13-thumb.webp": "/art/pinyin/pinyin-13-thumb.webp?v=df44a3c61953742f",
+    "/art/pinyin/pinyin-14-full.webp": "/art/pinyin/pinyin-14-full.webp?v=e7ba97eb4a3b449c",
+    "/art/pinyin/pinyin-14-thumb.webp": "/art/pinyin/pinyin-14-thumb.webp?v=525c21731696b94b",
+    "/art/pinyin/pinyin-15-full.webp": "/art/pinyin/pinyin-15-full.webp?v=4442526f4934e6b0",
+    "/art/pinyin/pinyin-15-thumb.webp": "/art/pinyin/pinyin-15-thumb.webp?v=24557a374a5ab6fa",
+    "/art/pinyin/pinyin-16-full.webp": "/art/pinyin/pinyin-16-full.webp?v=fd204f7659b3a2ee",
+    "/art/pinyin/pinyin-16-thumb.webp": "/art/pinyin/pinyin-16-thumb.webp?v=802d107104bf6a11",
+    "/art/pinyin/pinyin-17-full.webp": "/art/pinyin/pinyin-17-full.webp?v=edf12ed0aa0e3bea",
+    "/art/pinyin/pinyin-17-thumb.webp": "/art/pinyin/pinyin-17-thumb.webp?v=7cbbfbdacc1a96e2",
+    "/art/pinyin/pinyin-18-full.webp": "/art/pinyin/pinyin-18-full.webp?v=49a66d09be5a8323",
+    "/art/pinyin/pinyin-18-thumb.webp": "/art/pinyin/pinyin-18-thumb.webp?v=e98ca36aeb878cb3",
+    "/art/pinyin/pinyin-19-full.webp": "/art/pinyin/pinyin-19-full.webp?v=9493dc7066e6b7ca",
+    "/art/pinyin/pinyin-19-thumb.webp": "/art/pinyin/pinyin-19-thumb.webp?v=d9f67c8fd70e7171",
+    "/art/pinyin/pinyin-20-full.webp": "/art/pinyin/pinyin-20-full.webp?v=dd359a8eebbca60b",
+    "/art/pinyin/pinyin-20-thumb.webp": "/art/pinyin/pinyin-20-thumb.webp?v=7a7d92aab73708ba",
+    "/art/pinyin/pinyin-21-full.webp": "/art/pinyin/pinyin-21-full.webp?v=53e880518abf84c3",
+    "/art/pinyin/pinyin-21-thumb.webp": "/art/pinyin/pinyin-21-thumb.webp?v=9bf2b1b418be26f5",
+    "/art/pinyin/pinyin-22-full.webp": "/art/pinyin/pinyin-22-full.webp?v=82de4b25a36866fc",
+    "/art/pinyin/pinyin-22-thumb.webp": "/art/pinyin/pinyin-22-thumb.webp?v=764ef4b925339b1c",
+    "/art/pinyin/pinyin-23-full.webp": "/art/pinyin/pinyin-23-full.webp?v=9cab1477060ff23f",
+    "/art/pinyin/pinyin-23-thumb.webp": "/art/pinyin/pinyin-23-thumb.webp?v=0d562d24ce71b703",
+    "/art/pinyin/pinyin-24-full.webp": "/art/pinyin/pinyin-24-full.webp?v=c7c05b04c2e8a10f",
+    "/art/pinyin/pinyin-24-thumb.webp": "/art/pinyin/pinyin-24-thumb.webp?v=ce3ed3ab630fb538",
+    "/art/pinyin/pinyin-25-full.webp": "/art/pinyin/pinyin-25-full.webp?v=58b9971726fa1839",
+    "/art/pinyin/pinyin-25-thumb.webp": "/art/pinyin/pinyin-25-thumb.webp?v=4a5f89fb2d4aa2ec",
+    "/art/pinyin/pinyin-26-full.webp": "/art/pinyin/pinyin-26-full.webp?v=5e56f4050efffd5b",
+    "/art/pinyin/pinyin-26-thumb.webp": "/art/pinyin/pinyin-26-thumb.webp?v=4778adb8d6d4420e",
+    "/art/pinyin/pinyin-27-full.webp": "/art/pinyin/pinyin-27-full.webp?v=c3792a6bd3c2c712",
+    "/art/pinyin/pinyin-27-thumb.webp": "/art/pinyin/pinyin-27-thumb.webp?v=4aed7096d3635998",
+    "/art/pinyin/pinyin-28-full.webp": "/art/pinyin/pinyin-28-full.webp?v=836c97930b64f338",
+    "/art/pinyin/pinyin-28-thumb.webp": "/art/pinyin/pinyin-28-thumb.webp?v=1676f757293804b6",
+    "/art/pinyin/pinyin-29-full.webp": "/art/pinyin/pinyin-29-full.webp?v=b03984a6ea452f13",
+    "/art/pinyin/pinyin-29-thumb.webp": "/art/pinyin/pinyin-29-thumb.webp?v=ae31f8ffe73d0275",
+    "/art/pinyin/pinyin-30-full.webp": "/art/pinyin/pinyin-30-full.webp?v=a41581bef9ceeaff",
+    "/art/pinyin/pinyin-30-thumb.webp": "/art/pinyin/pinyin-30-thumb.webp?v=26191bb51e537a28",
+    "/art/pinyin/pinyin-31-full.webp": "/art/pinyin/pinyin-31-full.webp?v=92b6763b49b26549",
+    "/art/pinyin/pinyin-31-thumb.webp": "/art/pinyin/pinyin-31-thumb.webp?v=cd4189c8aae244be",
+    "/art/pinyin/pinyin-32-full.webp": "/art/pinyin/pinyin-32-full.webp?v=aa1d6c51a412ec8b",
+    "/art/pinyin/pinyin-32-thumb.webp": "/art/pinyin/pinyin-32-thumb.webp?v=d906518e038387cb",
+    "/art/pinyin/pinyin-33-full.webp": "/art/pinyin/pinyin-33-full.webp?v=9240607969eae98d",
+    "/art/pinyin/pinyin-33-thumb.webp": "/art/pinyin/pinyin-33-thumb.webp?v=99509e6a014a3ad8",
+    "/art/pinyin/pinyin-34-full.webp": "/art/pinyin/pinyin-34-full.webp?v=2d4dc520d2388dbd",
+    "/art/pinyin/pinyin-34-thumb.webp": "/art/pinyin/pinyin-34-thumb.webp?v=c9b29653149281f0",
+    "/art/pinyin/pinyin-35-full.webp": "/art/pinyin/pinyin-35-full.webp?v=c3381be245ae7ae8",
+    "/art/pinyin/pinyin-35-thumb.webp": "/art/pinyin/pinyin-35-thumb.webp?v=d7b12bcdc67876f9",
+    "/art/pinyin/pinyin-36-full.webp": "/art/pinyin/pinyin-36-full.webp?v=cff9541851ada114",
+    "/art/pinyin/pinyin-36-thumb.webp": "/art/pinyin/pinyin-36-thumb.webp?v=529ab63cc133a2fd",
+    "/art/pinyin/pinyin-37-full.webp": "/art/pinyin/pinyin-37-full.webp?v=da4c310d5964b8ea",
+    "/art/pinyin/pinyin-37-thumb.webp": "/art/pinyin/pinyin-37-thumb.webp?v=5ff12ea80e94d310",
+    "/art/pinyin/pinyin-38-full.webp": "/art/pinyin/pinyin-38-full.webp?v=98963e08fee4ce46",
+    "/art/pinyin/pinyin-38-thumb.webp": "/art/pinyin/pinyin-38-thumb.webp?v=e6f73ac5527f6f92",
+    "/art/pinyin/pinyin-39-full.webp": "/art/pinyin/pinyin-39-full.webp?v=83c782f0769617b3",
+    "/art/pinyin/pinyin-39-thumb.webp": "/art/pinyin/pinyin-39-thumb.webp?v=3b2578053278589f",
+    "/art/pinyin/pinyin-40-full.webp": "/art/pinyin/pinyin-40-full.webp?v=afa2fb88c055b5ae",
+    "/art/pinyin/pinyin-40-thumb.webp": "/art/pinyin/pinyin-40-thumb.webp?v=0fbdde0e1dfc0f42",
+    "/art/pinyin/pinyin-41-full.webp": "/art/pinyin/pinyin-41-full.webp?v=e9ba45a5c4308a33",
+    "/art/pinyin/pinyin-41-thumb.webp": "/art/pinyin/pinyin-41-thumb.webp?v=af60822a8423658c",
+    "/art/pinyin/pinyin-42-full.webp": "/art/pinyin/pinyin-42-full.webp?v=b64eb8a3e3fa1041",
+    "/art/pinyin/pinyin-42-thumb.webp": "/art/pinyin/pinyin-42-thumb.webp?v=ea777c8ab7bacbfa",
+    "/art/pinyin/pinyin-43-full.webp": "/art/pinyin/pinyin-43-full.webp?v=62c39c7f09940bc3",
+    "/art/pinyin/pinyin-43-thumb.webp": "/art/pinyin/pinyin-43-thumb.webp?v=54a76a00acf61f06",
+    "/art/pinyin/pinyin-44-full.webp": "/art/pinyin/pinyin-44-full.webp?v=fb376311d37225bd",
+    "/art/pinyin/pinyin-44-thumb.webp": "/art/pinyin/pinyin-44-thumb.webp?v=1fddbb2f468b2bd4",
+    "/art/pinyin/pinyin-45-full.webp": "/art/pinyin/pinyin-45-full.webp?v=36a8a72d6e0e3f48",
+    "/art/pinyin/pinyin-45-thumb.webp": "/art/pinyin/pinyin-45-thumb.webp?v=9a31e2dc789fd83d",
+    "/art/pinyin/pinyin-46-full.webp": "/art/pinyin/pinyin-46-full.webp?v=fa2866356d60338d",
+    "/art/pinyin/pinyin-46-thumb.webp": "/art/pinyin/pinyin-46-thumb.webp?v=962c4df05bfdd8a8",
+    "/art/pinyin/pinyin-47-full.webp": "/art/pinyin/pinyin-47-full.webp?v=443f948ff65c794d",
+    "/art/pinyin/pinyin-47-thumb.webp": "/art/pinyin/pinyin-47-thumb.webp?v=a089eb4778e2bb8a",
+    "/art/pinyin/pinyin-48-full.webp": "/art/pinyin/pinyin-48-full.webp?v=9969545887cfc56c",
+    "/art/pinyin/pinyin-48-thumb.webp": "/art/pinyin/pinyin-48-thumb.webp?v=62877afe5ee02869",
+    "/art/pinyin/pinyin-49-full.webp": "/art/pinyin/pinyin-49-full.webp?v=8902de98806e9648",
+    "/art/pinyin/pinyin-49-thumb.webp": "/art/pinyin/pinyin-49-thumb.webp?v=218fe4e9fe3f6dc5",
+    "/art/pinyin/pinyin-50-full.webp": "/art/pinyin/pinyin-50-full.webp?v=a00ea00d67f2ee8d",
+    "/art/pinyin/pinyin-50-thumb.webp": "/art/pinyin/pinyin-50-thumb.webp?v=e8d9542e75ff8c6a"
   },
   "audio": {
     "animals-01": {
@@ -2161,6 +2261,206 @@
     "phrases-37": {
       "zh": "/audio/phrases-37.mp3?v=6eddcfe3da040ca8",
       "en": "/audio/en/phrases-37.mp3?v=5d8b74e4cf88f208"
+    },
+    "pinyin-01": {
+      "zh": "/audio-edge/zh/pinyin-01.mp3?v=7022764a7289ba85",
+      "en": "/audio-edge/en/pinyin-01.mp3?v=f4e91aa2bc70120c"
+    },
+    "pinyin-02": {
+      "zh": "/audio-edge/zh/pinyin-02.mp3?v=e3f80a1e0ce25193",
+      "en": "/audio-edge/en/pinyin-02.mp3?v=ce50c1819c1f1ad2"
+    },
+    "pinyin-03": {
+      "zh": "/audio-edge/zh/pinyin-03.mp3?v=7f5ccb1857940c91",
+      "en": "/audio-edge/en/pinyin-03.mp3?v=15d542b3465b9371"
+    },
+    "pinyin-04": {
+      "zh": "/audio-edge/zh/pinyin-04.mp3?v=8ed6be77e4ceac7d",
+      "en": "/audio-edge/en/pinyin-04.mp3?v=397222d9f55bbc00"
+    },
+    "pinyin-05": {
+      "zh": "/audio-edge/zh/pinyin-05.mp3?v=4f5e9ceca9278163",
+      "en": "/audio-edge/en/pinyin-05.mp3?v=6d3f313fd049d1ee"
+    },
+    "pinyin-06": {
+      "zh": "/audio-edge/zh/pinyin-06.mp3?v=93687d14761a8ff0",
+      "en": "/audio-edge/en/pinyin-06.mp3?v=1619b6066daaaea3"
+    },
+    "pinyin-07": {
+      "zh": "/audio-edge/zh/pinyin-07.mp3?v=589eb2cda0b24947",
+      "en": "/audio-edge/en/pinyin-07.mp3?v=bc20620a4b0140ab"
+    },
+    "pinyin-08": {
+      "zh": "/audio-edge/zh/pinyin-08.mp3?v=686894b74a81fda3",
+      "en": "/audio-edge/en/pinyin-08.mp3?v=e8dd24106b65b048"
+    },
+    "pinyin-09": {
+      "zh": "/audio-edge/zh/pinyin-09.mp3?v=066485cd4d2a9b68",
+      "en": "/audio-edge/en/pinyin-09.mp3?v=7d992f556b727cf4"
+    },
+    "pinyin-10": {
+      "zh": "/audio-edge/zh/pinyin-10.mp3?v=2a2f3912eed254d8",
+      "en": "/audio-edge/en/pinyin-10.mp3?v=6d879285f196d454"
+    },
+    "pinyin-11": {
+      "zh": "/audio-edge/zh/pinyin-11.mp3?v=cebca53da851906b",
+      "en": "/audio-edge/en/pinyin-11.mp3?v=86efb43f38a626e8"
+    },
+    "pinyin-12": {
+      "zh": "/audio-edge/zh/pinyin-12.mp3?v=0ba0769af9570e98",
+      "en": "/audio-edge/en/pinyin-12.mp3?v=e8ed0b1ff0fbc852"
+    },
+    "pinyin-13": {
+      "zh": "/audio-edge/zh/pinyin-13.mp3?v=aed2659472f43c10",
+      "en": "/audio-edge/en/pinyin-13.mp3?v=82941c3e7313bdef"
+    },
+    "pinyin-14": {
+      "zh": "/audio-edge/zh/pinyin-14.mp3?v=50210a380bed3561",
+      "en": "/audio-edge/en/pinyin-14.mp3?v=a41097ccf2b07087"
+    },
+    "pinyin-15": {
+      "zh": "/audio-edge/zh/pinyin-15.mp3?v=fb58e1a639a8c4a4",
+      "en": "/audio-edge/en/pinyin-15.mp3?v=075852cb818dff6f"
+    },
+    "pinyin-16": {
+      "zh": "/audio-edge/zh/pinyin-16.mp3?v=e4facd439c749061",
+      "en": "/audio-edge/en/pinyin-16.mp3?v=80b475736c8ad895"
+    },
+    "pinyin-17": {
+      "zh": "/audio-edge/zh/pinyin-17.mp3?v=0396de4b2dced7fc",
+      "en": "/audio-edge/en/pinyin-17.mp3?v=2faf8e294f926e13"
+    },
+    "pinyin-18": {
+      "zh": "/audio-edge/zh/pinyin-18.mp3?v=a62d043f2d36520b",
+      "en": "/audio-edge/en/pinyin-18.mp3?v=57602c5c3d11087d"
+    },
+    "pinyin-19": {
+      "zh": "/audio-edge/zh/pinyin-19.mp3?v=043b08ac999840f8",
+      "en": "/audio-edge/en/pinyin-19.mp3?v=c237599a0e9a347c"
+    },
+    "pinyin-20": {
+      "zh": "/audio-edge/zh/pinyin-20.mp3?v=6084266eb1b977aa",
+      "en": "/audio-edge/en/pinyin-20.mp3?v=b6f9a3272965a2e3"
+    },
+    "pinyin-21": {
+      "zh": "/audio-edge/zh/pinyin-21.mp3?v=3d22adac10defde7",
+      "en": "/audio-edge/en/pinyin-21.mp3?v=933f2837f396772f"
+    },
+    "pinyin-22": {
+      "zh": "/audio-edge/zh/pinyin-22.mp3?v=04eba79fc0bbe80e",
+      "en": "/audio-edge/en/pinyin-22.mp3?v=6e736acbf97feb9c"
+    },
+    "pinyin-23": {
+      "zh": "/audio-edge/zh/pinyin-23.mp3?v=ed53223bd9e225de",
+      "en": "/audio-edge/en/pinyin-23.mp3?v=43a198e52d659061"
+    },
+    "pinyin-24": {
+      "zh": "/audio-edge/zh/pinyin-24.mp3?v=4efae3ce489f6ce2",
+      "en": "/audio-edge/en/pinyin-24.mp3?v=1af06403b540ee60"
+    },
+    "pinyin-25": {
+      "zh": "/audio-edge/zh/pinyin-25.mp3?v=e89f87d29313fdaf",
+      "en": "/audio-edge/en/pinyin-25.mp3?v=f522c75fee03337c"
+    },
+    "pinyin-26": {
+      "zh": "/audio-edge/zh/pinyin-26.mp3?v=1fcf950ac27f6fac",
+      "en": "/audio-edge/en/pinyin-26.mp3?v=7dee8ad97ca1379b"
+    },
+    "pinyin-27": {
+      "zh": "/audio-edge/zh/pinyin-27.mp3?v=8eee41233ca9abe5",
+      "en": "/audio-edge/en/pinyin-27.mp3?v=186e21be23d4c8bc"
+    },
+    "pinyin-28": {
+      "zh": "/audio-edge/zh/pinyin-28.mp3?v=084c3b9c5ba42964",
+      "en": "/audio-edge/en/pinyin-28.mp3?v=5e129cac79baf120"
+    },
+    "pinyin-29": {
+      "zh": "/audio-edge/zh/pinyin-29.mp3?v=3b9dc71cc3328a75",
+      "en": "/audio-edge/en/pinyin-29.mp3?v=5746f9c35e86224e"
+    },
+    "pinyin-30": {
+      "zh": "/audio-edge/zh/pinyin-30.mp3?v=52087694b1d9f3b8",
+      "en": "/audio-edge/en/pinyin-30.mp3?v=c9ac35e9a4b98965"
+    },
+    "pinyin-31": {
+      "zh": "/audio-edge/zh/pinyin-31.mp3?v=24ab86586b1c9f80",
+      "en": "/audio-edge/en/pinyin-31.mp3?v=f6a70df4a476dca9"
+    },
+    "pinyin-32": {
+      "zh": "/audio-edge/zh/pinyin-32.mp3?v=ed9c0730a588fd2f",
+      "en": "/audio-edge/en/pinyin-32.mp3?v=5e6e02104e27bf38"
+    },
+    "pinyin-33": {
+      "zh": "/audio-edge/zh/pinyin-33.mp3?v=91d9bf225f0a8b73",
+      "en": "/audio-edge/en/pinyin-33.mp3?v=a37512503dd5ea53"
+    },
+    "pinyin-34": {
+      "zh": "/audio-edge/zh/pinyin-34.mp3?v=33c1c983e9cade54",
+      "en": "/audio-edge/en/pinyin-34.mp3?v=a5a6ec0179da3b25"
+    },
+    "pinyin-35": {
+      "zh": "/audio-edge/zh/pinyin-35.mp3?v=a833c0a4fb8db24a",
+      "en": "/audio-edge/en/pinyin-35.mp3?v=ed30b845e9589c80"
+    },
+    "pinyin-36": {
+      "zh": "/audio-edge/zh/pinyin-36.mp3?v=53115573ce4b3cee",
+      "en": "/audio-edge/en/pinyin-36.mp3?v=71e41aeabccf9372"
+    },
+    "pinyin-37": {
+      "zh": "/audio-edge/zh/pinyin-37.mp3?v=cf74a7174ab37d44",
+      "en": "/audio-edge/en/pinyin-37.mp3?v=b0681ccf432b8800"
+    },
+    "pinyin-38": {
+      "zh": "/audio-edge/zh/pinyin-38.mp3?v=42e2739cadc1213e",
+      "en": "/audio-edge/en/pinyin-38.mp3?v=c3c20d79f782cf45"
+    },
+    "pinyin-39": {
+      "zh": "/audio-edge/zh/pinyin-39.mp3?v=31ebb1a38b84c5b2",
+      "en": "/audio-edge/en/pinyin-39.mp3?v=6bacd196615186ae"
+    },
+    "pinyin-40": {
+      "zh": "/audio-edge/zh/pinyin-40.mp3?v=fdb88fe4a8928798",
+      "en": "/audio-edge/en/pinyin-40.mp3?v=fd2466b9cce6f820"
+    },
+    "pinyin-41": {
+      "zh": "/audio-edge/zh/pinyin-41.mp3?v=01db419f05085b1f",
+      "en": "/audio-edge/en/pinyin-41.mp3?v=e9d9994d393a416c"
+    },
+    "pinyin-42": {
+      "zh": "/audio-edge/zh/pinyin-42.mp3?v=121303d75498e07f",
+      "en": "/audio-edge/en/pinyin-42.mp3?v=f625f33703d55c71"
+    },
+    "pinyin-43": {
+      "zh": "/audio-edge/zh/pinyin-43.mp3?v=aea9513cf34eb254",
+      "en": "/audio-edge/en/pinyin-43.mp3?v=4d0ec7310d005370"
+    },
+    "pinyin-44": {
+      "zh": "/audio-edge/zh/pinyin-44.mp3?v=7e7a8760248cdb8c",
+      "en": "/audio-edge/en/pinyin-44.mp3?v=b82abeb7a752852e"
+    },
+    "pinyin-45": {
+      "zh": "/audio-edge/zh/pinyin-45.mp3?v=5cfb2c287bd6b9be",
+      "en": "/audio-edge/en/pinyin-45.mp3?v=bee8232d2e0a98ba"
+    },
+    "pinyin-46": {
+      "zh": "/audio-edge/zh/pinyin-46.mp3?v=bf94f7d22ba6fb73",
+      "en": "/audio-edge/en/pinyin-46.mp3?v=133bb08cee7a4256"
+    },
+    "pinyin-47": {
+      "zh": "/audio-edge/zh/pinyin-47.mp3?v=477c1bc9f649a13a",
+      "en": "/audio-edge/en/pinyin-47.mp3?v=eb43fed9c7de43c2"
+    },
+    "pinyin-48": {
+      "zh": "/audio-edge/zh/pinyin-48.mp3?v=a2b0927e1a079082",
+      "en": "/audio-edge/en/pinyin-48.mp3?v=6569c3d5cd7be883"
+    },
+    "pinyin-49": {
+      "zh": "/audio-edge/zh/pinyin-49.mp3?v=297ae4660c6a9223",
+      "en": "/audio-edge/en/pinyin-49.mp3?v=c21774e4485a36e4"
+    },
+    "pinyin-50": {
+      "zh": "/audio-edge/zh/pinyin-50.mp3?v=74095d8c49752d4b",
+      "en": "/audio-edge/en/pinyin-50.mp3?v=3f74ff73cb50aeb0"
     }
   },
   "transcripts": {
@@ -3603,6 +3903,206 @@
     "phrases-37": {
       "zh": "小心。走路或者端水的时候，大人会说小心。",
       "en": "Careful. When we walk or carry water, a grown-up says careful."
+    },
+    "pinyin-01": {
+      "zh": "a。张大嘴巴读 a，金色小喇叭吹出响亮的声音。",
+      "en": "Toy trumpet. Open wide for a, like a golden toy trumpet playing a bright note."
+    },
+    "pinyin-02": {
+      "zh": "o。圆圆嘴巴读 o，把小海螺贴在耳边听海风。",
+      "en": "Conch shell. Round your lips for o, like listening softly to a little conch shell."
+    },
+    "pinyin-03": {
+      "zh": "e。扁扁嘴巴读 e，圆圆的绿荷叶轻轻飘在水面上。",
+      "en": "Lotus leaf. Smile gently for e, like a round green lotus leaf floating softly."
+    },
+    "pinyin-04": {
+      "zh": "i。牙齿对齐读 i，黄黄的小铅笔直直的像个小竖线。",
+      "en": "Pencil. Show a little smile for i, tall and straight like a yellow pencil."
+    },
+    "pinyin-05": {
+      "zh": "u。小嘴圆圆往前嘟读 u，红屋顶的小木屋真温暖。",
+      "en": "Wooden cottage. Pucker your lips for u, like a cozy little wooden cottage."
+    },
+    "pinyin-06": {
+      "zh": "ü。撮起小嘴读 ü，头上两点像雨滴，穿上可爱黄雨衣。",
+      "en": "Raincoat. Round your lips tightly for ü, with two dots above like a sunny yellow raincoat."
+    },
+    "pinyin-07": {
+      "zh": "b。双唇轻轻碰一碰读 b，摇一摇花花拨浪鼓。",
+      "en": "Rattle drum. Tap your lips together for b, like shaking a cheerful rattle drum."
+    },
+    "pinyin-08": {
+      "zh": "p。双唇轻轻吹口气读 p，拎起小喷壶给花浇浇水。",
+      "en": "Watering can. Puff a gentle breath for p, like sprinkling water from a watering can."
+    },
+    "pinyin-09": {
+      "zh": "m。闭上小嘴哼一哼读 m，骑上小木马摇呀摇。",
+      "en": "Rocking horse. Hum softly with closed lips for m, like riding a wooden rocking horse."
+    },
+    "pinyin-10": {
+      "zh": "f。上牙轻轻碰下唇读 f，吹一口气让小风车转起来。",
+      "en": "Pinwheel. Blow softly for f, making a colorful paper pinwheel spin around."
+    },
+    "pinyin-11": {
+      "zh": "d。舌尖轻轻点一点读 d，圆圆的红灯笼挂高高。",
+      "en": "Red lantern. Tap your tongue lightly for d, like a round red paper lantern."
+    },
+    "pinyin-12": {
+      "zh": "t。舌尖轻轻送口气读 t，彩色小陀螺转圈圈。",
+      "en": "Spinning top. Give a light puff for t, like a colorful wooden spinning top."
+    },
+    "pinyin-13": {
+      "zh": "n。舌尖顶住哼一哼读 n，圆圆的小鸟窝真暖和。",
+      "en": "Bird nest. Hum through your nose for n, like a warm woven bird nest."
+    },
+    "pinyin-14": {
+      "zh": "l。舌尖轻轻弹一弹读 l，金色小铃铛叮当响。",
+      "en": "Jingle bell. Flick your tongue softly for l, like a shiny golden jingle bell."
+    },
+    "pinyin-15": {
+      "zh": "g。舌根轻轻抬一抬读 g，红红的小汤锅咕嘟咕嘟。",
+      "en": "Soup pot. Lift the back of your tongue for g, like a cozy soup pot simmering."
+    },
+    "pinyin-16": {
+      "zh": "k。舌根轻轻呼口气读 k，吹一吹蓝色小口琴。",
+      "en": "Harmonica. Breathe gently from the back for k, like playing a little harmonica."
+    },
+    "pinyin-17": {
+      "zh": "h。张口轻轻哈口气读 h，哧溜一下滑下小滑梯。",
+      "en": "Slide. Breathe out warmly for h, like gliding down a playground slide."
+    },
+    "pinyin-18": {
+      "zh": "j。嘴角微笑轻声读 j，圆头小剪刀咔嚓咔嚓。",
+      "en": "Craft scissors. Smile softly for j, like safe little craft scissors snipping paper."
+    },
+    "pinyin-19": {
+      "zh": "q。微笑轻轻吹口气读 q，坐上小秋千荡高高。",
+      "en": "Swing. Send a soft breath for q, like swinging gently on a wooden swing."
+    },
+    "pinyin-20": {
+      "zh": "x。嘴角弯弯轻轻读 x，贴着小爱心的小信封。",
+      "en": "Envelope. Smile wide and whisper x, like a little envelope sealed with a heart."
+    },
+    "pinyin-21": {
+      "zh": "zh。舌尖轻轻卷起来读 zh，绿油油的小竹子一节节长高。",
+      "en": "Bamboo. Curl your tongue gently for zh, like fresh green bamboo stalks."
+    },
+    "pinyin-22": {
+      "zh": "ch。卷起舌尖送口气读 ch，圆圆的小茶壶倒暖茶。",
+      "en": "Teapot. Curl and puff softly for ch, like a cozy blue ceramic teapot."
+    },
+    "pinyin-23": {
+      "zh": "sh。卷起舌尖轻轻吹读 sh，嫩绿的小树苗慢慢长大。",
+      "en": "Sapling. Whisper with a curled tongue for sh, like a young green sapling."
+    },
+    "pinyin-24": {
+      "zh": "r。舌尖轻卷震一震读 r，每天翻开一页小日历。",
+      "en": "Desk calendar. Roll softly for r, like flipping a little desk calendar each day."
+    },
+    "pinyin-25": {
+      "zh": "z。平舌轻轻读 z，绿粽叶包着香香的小粽子。",
+      "en": "Rice dumpling. Keep your tongue flat for z, like a triangular green rice dumpling."
+    },
+    "pinyin-26": {
+      "zh": "c。平舌轻轻送口气读 c，提着竹编小菜篮去买菜。",
+      "en": "Woven basket. Puff gently with a flat tongue for c, like carrying a woven basket."
+    },
+    "pinyin-27": {
+      "zh": "s。平舌轻轻吹口气读 s，在树林里捡到棕色小松果。",
+      "en": "Pinecone. Hiss softly for s, like a warm brown woodland pinecone."
+    },
+    "pinyin-28": {
+      "zh": "y。轻轻读 y，木头小衣架像个张开手臂的小丫。",
+      "en": "Clothes hanger. Say y gently, shaped like a little wooden clothes hanger."
+    },
+    "pinyin-29": {
+      "zh": "w。圆圆嘴巴读 w，举起小小望远镜看看远处。",
+      "en": "Binoculars. Round your lips for w, like peeking through toy binoculars."
+    },
+    "pinyin-30": {
+      "zh": "ai。从 a 滑到 i 读 ai，五颜六色的小彩旗迎风飘。",
+      "en": "Bunting flags. Glide from a to i for ai, like colorful bunting flags fluttering."
+    },
+    "pinyin-31": {
+      "zh": "ei。从 e 滑到 i 读 ei，枝头开出两朵小红梅花。",
+      "en": "Plum blossom. Glide from e to i for ei, like rosy red plum blossoms on a twig."
+    },
+    "pinyin-32": {
+      "zh": "ui。从 u 滑到 i 读 ui，围上软软的红黄条纹小围巾。",
+      "en": "Knit scarf. Glide from u to i for ui, like wrapping up in a warm striped scarf."
+    },
+    "pinyin-33": {
+      "zh": "ao。从 a 滑到 o 读 ao，穿上蓬蓬松松的黄色小棉袄。",
+      "en": "Quilted jacket. Glide from a to o for ao, like a puffy yellow winter jacket."
+    },
+    "pinyin-34": {
+      "zh": "ou。从 o 滑到 u 读 ou，戴上暖暖的毛线小手套。",
+      "en": "Mittens. Glide from o to u for ou, like a cozy pair of knitted mittens."
+    },
+    "pinyin-35": {
+      "zh": "iu。从 i 滑到 u 读 iu，圆滚滚的淡蓝色绣球花真好看。",
+      "en": "Hydrangea. Glide from i to u for iu, like a round cluster of hydrangea blooms."
+    },
+    "pinyin-36": {
+      "zh": "ie。从 i 滑到 e 读 ie，拿着小铁锹去挖软软的沙子。",
+      "en": "Toy shovel. Glide from i to e for ie, like a bright toy shovel for digging sand."
+    },
+    "pinyin-37": {
+      "zh": "üe。从 ü 滑到 e 读 üe，金黄圆圆的小月饼香甜可口。",
+      "en": "Mooncake. Glide from ü to e for üe, like a golden round mooncake."
+    },
+    "pinyin-38": {
+      "zh": "er。舌尖轻轻翘起读 er，戴上粉色毛绒耳罩暖暖的。",
+      "en": "Earmuffs. Curl your tongue softly for er, like fluffy pink winter earmuffs."
+    },
+    "pinyin-39": {
+      "zh": "an。张嘴收前鼻读 an，摇一摇花花小扇子带来凉风。",
+      "en": "Folding fan. End softly at the front for an, like waving a pretty folding fan."
+    },
+    "pinyin-40": {
+      "zh": "en。轻收前鼻读 en，陶土小花盆里长出了绿嫩芽。",
+      "en": "Flowerpot. Finish gently for en, like a terracotta flowerpot with a tiny sprout."
+    },
+    "pinyin-41": {
+      "zh": "in。微笑收前鼻读 in，按一按小钢琴发出叮咚声。",
+      "en": "Toy piano. Smile softly into n for in, like pressing keys on a little toy piano."
+    },
+    "pinyin-42": {
+      "zh": "un。圆嘴收前鼻读 un，圆圆的小车轮咕噜噜往前滚。",
+      "en": "Toy wheel. Round your lips into n for un, like a chunky toy wheel rolling along."
+    },
+    "pinyin-43": {
+      "zh": "ün。撮嘴收前鼻读 ün，转个圈看看蓝白波点小裙子。",
+      "en": "Polka-dot dress. Round tightly into n for ün, like a cheerful blue polka-dot dress."
+    },
+    "pinyin-44": {
+      "zh": "ang。张大嘴收后鼻读 ang，金黄的向日葵朝太阳微笑。",
+      "en": "Sunflower. Open wide into ng for ang, like a bright golden sunflower."
+    },
+    "pinyin-45": {
+      "zh": "eng。轻收后鼻读 eng，钻进条纹小帐篷玩躲猫猫。",
+      "en": "Play tent. Finish softly with ng for eng, like a cozy striped play tent."
+    },
+    "pinyin-46": {
+      "zh": "ing。微笑收后鼻读 ing，装着温温牛奶的小奶瓶。",
+      "en": "Baby bottle. Smile into ng for ing, like a warm little baby bottle."
+    },
+    "pinyin-47": {
+      "zh": "ong。圆嘴收后鼻读 ong，长脖子绿色小恐龙挥挥手。",
+      "en": "Baby dinosaur. Round your lips into ng for ong, like a friendly green baby dinosaur."
+    },
+    "pinyin-48": {
+      "zh": "zhi。整体直接读 zhi，折一只展开翅膀的彩色小纸鹤。",
+      "en": "Paper crane. Read zhi as one smooth sound, like a folded colorful paper crane."
+    },
+    "pinyin-49": {
+      "zh": "chi。整体直接读 chi，直直的木头小尺子量一量长短。",
+      "en": "Wooden ruler. Read chi as one smooth sound, like a neat wooden ruler."
+    },
+    "pinyin-50": {
+      "zh": "ying。整体直接读 ying，粉嫩嫩的五瓣小樱花轻轻飘落。",
+      "en": "Cherry blossom. Read ying as one smooth sound, like a soft pink cherry blossom."
     }
   }
 }

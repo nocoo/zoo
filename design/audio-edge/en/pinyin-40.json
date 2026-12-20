@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Flowerpot. Finish gently for en, like a terracotta flowerpot with a tiny sprout.",
+  "rate": "+0%",
+  "sha256": "fd2466b9cce6f8207053685099f518c39647702c7bf5c1f03df49c5aa235f9d4",
+  "bytes": 40320
+}

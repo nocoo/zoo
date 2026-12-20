@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "x。嘴角弯弯轻轻读 x，贴着小爱心的小信封。",
+  "rate": "+10%",
+  "sha256": "6084266eb1b977aa3084ef333224da7f45b03149148f4f2b0c67fca7e63dafc3",
+  "bytes": 29808
+}

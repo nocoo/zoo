@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "ai。从 a 滑到 i 读 ai，五颜六色的小彩旗迎风飘。",
+  "rate": "+10%",
+  "sha256": "52087694b1d9f3b8aa0a0f4d852bb12df2a4a5bb497f96879551a63ed49b3fe2",
+  "bytes": 32544
+}

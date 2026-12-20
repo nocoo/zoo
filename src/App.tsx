@@ -21,7 +21,7 @@ import {
   SunIcon,
   UserIcon,
 } from "naive-icons";
-import { animalGroups, categories } from "./content";
+import { animalGroups, categories, pinyinGroups } from "./content";
 import { useIsland } from "./useIsland";
 import { Illustration } from "./Illustration";
 import { PictureViewer } from "./PictureViewer";
@@ -30,6 +30,7 @@ const categoryIcons = {
   animals: BearIcon,
   numbers: StarIcon,
   letters: BookIcon,
+  pinyin: MusicIcon,
   colors: RainbowIcon,
   shapes: HeartIcon,
   family: UserIcon,
@@ -224,6 +225,8 @@ export function App() {
                         <b>123</b>
                       ) : category.id === "letters" ? (
                         <b>Aa</b>
+                      ) : category.id === "pinyin" ? (
+                        <b>拼</b>
                       ) : category.id === "hanzi" ? (
                         <b>字</b>
                       ) : (
@@ -262,26 +265,31 @@ export function App() {
             </Button>
           </div>
 
-          {!island.collection && island.category === "animals" && (
-            <section className="filter-row" aria-label="动物生活环境">
-              <div className="filter-buttons">
-                {animalGroups.map((group) => (
-                  <Button
-                    key={group}
-                    size="small"
-                    type={island.group === group ? "primary" : "text"}
-                    aria-pressed={island.group === group}
-                    onClick={() => island.setGroup(group)}
-                  >
-                    {group}
-                  </Button>
-                ))}
-              </div>
-              <span className="gentle-note">
-                <MusicIcon size={15} color="currentColor" /> 点击卡片，看图认朋友
-              </span>
-            </section>
-          )}
+          {!island.collection &&
+            (island.category === "animals" || island.category === "pinyin") && (
+              <section
+                className="filter-row"
+                aria-label={island.category === "pinyin" ? "拼音分组" : "动物生活环境"}
+              >
+                <div className="filter-buttons">
+                  {(island.category === "pinyin" ? pinyinGroups : animalGroups).map((group) => (
+                    <Button
+                      key={group}
+                      size="small"
+                      type={island.group === group ? "primary" : "text"}
+                      aria-pressed={island.group === group}
+                      onClick={() => island.setGroup(group)}
+                    >
+                      {group}
+                    </Button>
+                  ))}
+                </div>
+                <span className="gentle-note">
+                  <MusicIcon size={15} color="currentColor" />{" "}
+                  {island.category === "pinyin" ? "点击卡片，看图读拼音" : "点击卡片，看图认朋友"}
+                </span>
+              </section>
+            )}
 
           <div className="picture-grid">
             {island.items.map((picture, index) => (

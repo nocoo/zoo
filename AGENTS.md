@@ -19,8 +19,8 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Media & UI](docs/05-medi
 - Static site (no auth/DB/tracking/API); build-time `GET /api/live` stays anonymous, `no-store`, and bypassed by the service worker.
 - Single flat repo: root app + dependency-free Swift `WKWebView` in `macos/` consuming `.cloudflare/output/v1/workers/default/assets/`; no workspaces or duplicate web sources.
 - Title/manifest is `小小动物岛`; `sw.js` (emitted to `.cloudflare/output/v1/workers/default/assets/sw.js`) precaches shell only (cap 48 images), bypasses audio/`/api/`/`Range`, and never forces `skipWaiting`.
-- Keep 360 cards (15 categories) and Chinese copy/pinyin; never frame topics as developmental targets; UI specs live in `docs/05-*.md`.
-- Static MP3s only (no browser/OS TTS); silent on open/switch, stop on hide; `build-media` prefers Gemini over Edge (86 clips).
+- Keep 410 cards (16 categories, including 50 `pinyin` cards) and Chinese copy/pinyin; never frame topics as developmental targets; UI specs live in `docs/05-*.md`.
+- Static MP3s only (no browser/OS TTS); silent on open/switch, stop on hide; `build-media` prefers Gemini over Edge (86 numbers/letters + 100 pinyin Edge clips).
 - Keep `design/{art,audio,audio-edge}/` and `artifacts/audio-schedule/` provenance; archive before regenerating; never regenerate 86 Edge clips.
 - Read `GEMINI_API_KEY` only from gitignored `.env` (never print/commit); never call paid APIs, retry errors, or reset ledgers without approval.
 - Art/audio approval never authorizes deploy; `https://zoo.hexly.ai` (`zoo`) is read-only unless authorized; deploy via `cf` CLI (`cf deploy --prebuilt`, `cloudflare.config.ts`).

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Paper crane. Read zhi as one smooth sound, like a folded colorful paper crane.",
+  "rate": "+0%",
+  "sha256": "6569c3d5cd7be883868a440791ef79c4d98a9419a2b7bdf3100cf68252b7aa0b",
+  "bytes": 38880
+}

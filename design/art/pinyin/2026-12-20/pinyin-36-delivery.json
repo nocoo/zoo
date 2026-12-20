@@ -1,0 +1,25 @@
+{
+  "source_sha256": "9aa358398f62c30baa7a7a72ad9969f7f2fb66438472e4e264c6cf48cd354bf0",
+  "source": "design/art/pinyin/2026-12-20/pinyin-36/raw/generated.png",
+  "processing": "Edge-connected paper normalization; native full-size lossless WebP; thumbnail downsampling only.",
+  "files": [
+    {
+      "path": "public/art/pinyin/pinyin-36-full.webp",
+      "size": [
+        2048,
+        1792
+      ],
+      "bytes": 1532234,
+      "sha256": "cff9541851ada114a5a35c0d5103a550b0d66c2d2e00903cd4ce8515ef8acc24"
+    },
+    {
+      "path": "public/art/pinyin/pinyin-36-thumb.webp",
+      "size": [
+        640,
+        560
+      ],
+      "bytes": 172210,
+      "sha256": "529ab63cc133a2fdc54e2c5b114ea07237627ed54f9975dfb4b663dba179bb22"
+    }
+  ]
+}

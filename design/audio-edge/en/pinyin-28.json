@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Clothes hanger. Say y gently, shaped like a little wooden clothes hanger.",
+  "rate": "+0%",
+  "sha256": "5e129cac79baf12062279fe8227ce30d414368f8ffb1b1d3699d72cd2c3e5f35",
+  "bytes": 33984
+}

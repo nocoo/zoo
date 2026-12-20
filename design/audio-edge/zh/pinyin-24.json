@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "r。舌尖轻卷震一震读 r，每天翻开一页小日历。",
+  "rate": "+10%",
+  "sha256": "4efae3ce489f6ce2d5a4c7dd2445d98618af4084262ae084583ff93fe793f646",
+  "bytes": 30816
+}

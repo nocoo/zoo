@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Envelope. Smile wide and whisper x, like a little envelope sealed with a heart.",
+  "rate": "+0%",
+  "sha256": "b6f9a3272965a2e31db95a9410abbf4e5ad6a0edc20b6daabfd75aa4bc20bcbf",
+  "bytes": 37296
+}

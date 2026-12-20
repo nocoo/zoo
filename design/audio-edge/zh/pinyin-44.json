@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "ang。张大嘴收后鼻读 ang，金黄的向日葵朝太阳微笑。",
+  "rate": "+10%",
+  "sha256": "7e7a8760248cdb8c92b6e7296dda12e9ee866e2668d86c7db99a9d11229b18f9",
+  "bytes": 32976
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "chi。整体直接读 chi，直直的木头小尺子量一量长短。",
+  "rate": "+10%",
+  "sha256": "297ae4660c6a9223a525f4a15076ca7b64888b743681c9bc96b8076861aac869",
+  "bytes": 31248
+}

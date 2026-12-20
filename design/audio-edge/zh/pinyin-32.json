@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "ui。从 u 滑到 i 读 ui，围上软软的红黄条纹小围巾。",
+  "rate": "+10%",
+  "sha256": "ed9c0730a588fd2f70acd44168d1f5f70379b10fc9d28e713c5ad58e3fd9a440",
+  "bytes": 32688
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Harmonica. Breathe gently from the back for k, like playing a little harmonica.",
+  "rate": "+0%",
+  "sha256": "80b475736c8ad89558bc9c26869de376804428fdc39b3bb5d87e348f76a78724",
+  "bytes": 37440
+}

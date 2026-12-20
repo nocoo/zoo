@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "p。双唇轻轻吹口气读 p，拎起小喷壶给花浇浇水。",
+  "rate": "+10%",
+  "sha256": "686894b74a81fda3def4a1b1fb784d184adf409e4fc3a8c5d5a91d7030eba266",
+  "bytes": 35136
+}

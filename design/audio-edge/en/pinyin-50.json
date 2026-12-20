@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Cherry blossom. Read ying as one smooth sound, like a soft pink cherry blossom.",
+  "rate": "+0%",
+  "sha256": "3f74ff73cb50aeb0990ffe9f58d37084bbb3047db11c94f1314d83c11faa0dc1",
+  "bytes": 38016
+}

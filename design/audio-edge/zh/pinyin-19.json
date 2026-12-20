@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "q。微笑轻轻吹口气读 q，坐上小秋千荡高高。",
+  "rate": "+10%",
+  "sha256": "043b08ac999840f82961c882c912fad4a0212343d6626b4328acd6c3c20455ed",
+  "bytes": 30816
+}

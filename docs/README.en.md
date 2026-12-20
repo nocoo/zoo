@@ -7,14 +7,14 @@
 
 Zoo is a static web app that introduces the everyday world through paper-textured cartoon illustrations. There are no quizzes, rankings, ads or login. Keep sessions short and shared with an adult; numbers 1–30, letters and Chinese characters are optional exploration, not developmental requirements for this age group.
 
-Favorites stay in the current browser's local storage. There are no accounts, analytics, advertisements or microphone requests. Narration plays pregenerated MP3 files only: all 304 non-number/non-alphabet cards (608 clips) use completed Gemini bilingual recordings, while numbers 1–30 and letters A–Z (86 unique clips across 112 playback slots) use Edge recordings. There is no browser speech synthesis or runtime TTS.
+Favorites stay in the current browser's local storage. There are no accounts, analytics, advertisements or microphone requests. Narration plays pregenerated MP3 files only: all 304 non-number/non-alphabet/non-pinyin cards (608 clips) use completed Gemini bilingual recordings, while numbers 1–30, letters A–Z (86 clips) and Pinyin (100 clips) use Edge recordings. There is no browser speech synthesis or runtime TTS.
 
 ## Features
 
-- 360 cards across fifteen categories, with pinyin or letter case, a name and a short description.
+- 410 cards across sixteen categories, with pinyin or letter case, a name and a short description.
 - Full-viewport pictures with swipes, previous/next controls and desktop arrow keys; Escape or Close restores focus to the original card.
-- Animal habitat filters, continuous number browsing from 1–30, random exploration, device-local favorites and separate manual Mandarin/English playback buttons. Opening and switching cards stay silent.
-- Each of 360 illustrations has a 640 × 560 thumbnail and a native 2048 × 1792 full-screen WebP with the two previous and two next images preloaded in the viewer; numbers include matching object counts and letters include familiar associations.
+- Animal habitat filters, Pinyin group filters, continuous number browsing from 1–30, random exploration, device-local favorites and separate manual Mandarin/English playback buttons. Opening and switching cards stay silent.
+- Each of 410 illustrations has a 640 × 560 thumbnail and a native 2048 × 1792 full-screen WebP with the two previous and two next images preloaded in the viewer; numbers include matching object counts, letters include familiar associations, and Pinyin pairs schoolbook glyphs with non-overlapping everyday objects.
 - iPhone Home Screen installation, bounded offline use and a header link to the Hexly project archive.
 
 | Category           | Cards |
@@ -22,6 +22,7 @@ Favorites stay in the current browser's local storage. There are no accounts, an
 | Animal friends     |    60 |
 | Numbers            |    30 |
 | Letters            |    26 |
+| Pinyin             |    50 |
 | Colors             |    10 |
 | Shapes             |     8 |
 | Family             |     7 |
@@ -41,7 +42,7 @@ Open [zoo.hexly.ai](https://zoo.hexly.ai), choose a category and tap a card. Sha
 
 In Safari on iPhone, tap Share → Add to Home Screen to launch **小小动物岛** independently. After an online visit, the app shell and at most 48 recently viewed images can work offline; uncached pictures still need a connection. Audio and the health endpoint bypass offline caching, so offline narration is not guaranteed. iOS may evict browser storage. Close all island windows and reopen to activate a downloaded update.
 
-The current library contains 360 cards across 15 categories: all 608 bilingual Gemini recordings for the 304 non-number/non-alphabet cards are complete and integrated, while numbers and letters retain their 86 Edge recordings (not sentence-by-sentence pronunciation approval). Dev and build scripts select completed recordings offline (Gemini ahead of Edge) without calling external providers; further generation, releases and deployment require separate authorization. See [the media pipeline and batch history](05-media-pipeline-and-batch-history.md) and [AGENTS.md](../AGENTS.md) for full provenance and preservation instructions.
+The current library contains 410 cards across 16 categories: all 608 bilingual Gemini recordings for the 304 non-number/non-alphabet/non-pinyin cards are complete and integrated, while numbers, letters (86 clips) and Pinyin (100 clips) use Edge recordings (not sentence-by-sentence pronunciation approval). Dev and build scripts select completed recordings offline (Gemini ahead of Edge) without calling external providers; further generation, releases and deployment require separate authorization. See [the media pipeline and batch history](05-media-pipeline-and-batch-history.md) and [AGENTS.md](../AGENTS.md) for full provenance and preservation instructions.
 
 ## Development
 
@@ -107,7 +108,7 @@ Existing Chromium smoke checks cover category selection, filters, favorites pers
 - [HD illustration originals and export workflow](../design/art/hd/README.md)
 - [Hexly project archive](https://hexly.ai/projects/zoo)
 
-The original 176 illustrations in `public/art/hd/`, 159 expansion/addition illustrations in `public/art/expansion/` and 25 basic-cognition illustrations in `public/art/foundations/` make up all 360 full-size and thumbnail delivery files; the initial page does not download the entire collection. `public/art/hero.webp` preserves the original hero; prior atlas-resolution assets are archived in `design/art/legacy-delivery/`. `design/art/` retains original PNG generations, prompts, row-major subject orders, processing scripts and contact sheets. Card illustrations were made with Azure OpenAI `gpt-image-2.5-sunburst` through the Workflow image-generation process. The UI library and icon package retain MIT notices in their distributions.
+The original 176 illustrations in `public/art/hd/`, 159 expansion/addition illustrations in `public/art/expansion/`, 25 basic-cognition illustrations in `public/art/foundations/` and 50 Pinyin illustrations in `public/art/pinyin/` make up all 410 full-size and thumbnail delivery files; the initial page does not download the entire collection. `public/art/hero.webp` preserves the original hero; prior atlas-resolution assets are archived in `design/art/legacy-delivery/`. `design/art/` retains original PNG generations, prompts, row-major subject orders, processing scripts and contact sheets. Card illustrations were made with Azure OpenAI `gpt-image-2.5-sunburst` through the Workflow image-generation process. The UI library and icon package retain MIT notices in their distributions.
 
 ## License
 

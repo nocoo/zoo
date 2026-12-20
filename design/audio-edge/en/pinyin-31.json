@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Plum blossom. Glide from e to i for ei, like rosy red plum blossoms on a twig.",
+  "rate": "+0%",
+  "sha256": "f6a70df4a476dca9f75ea2c3a0008964d1b65fe05938048ad307848a2e593ff0",
+  "bytes": 39888
+}

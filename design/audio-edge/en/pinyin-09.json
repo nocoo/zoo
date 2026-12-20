@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Rocking horse. Hum softly with closed lips for m, like riding a wooden rocking horse.",
+  "rate": "+0%",
+  "sha256": "7d992f556b727cf4d7cbd417c0c1cf24856cce32c407cfc3cedfa6106dbd5a02",
+  "bytes": 40608
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "n。舌尖顶住哼一哼读 n，圆圆的小鸟窝真暖和。",
+  "rate": "+10%",
+  "sha256": "aed2659472f43c10a42eb106c647c281919868f4e40ef4106eb4b0bdb5cd9745",
+  "bytes": 31104
+}

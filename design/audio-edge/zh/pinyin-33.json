@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "ao。从 a 滑到 o 读 ao，穿上蓬蓬松松的黄色小棉袄。",
+  "rate": "+10%",
+  "sha256": "91d9bf225f0a8b734ee77902d6b8ff123288dfafe9ec2605627548f338877efc",
+  "bytes": 32976
+}

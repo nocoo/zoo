@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "en-US-JennyNeural",
+  "text": "Mooncake. Glide from ü to e for üe, like a golden round mooncake.",
+  "rate": "+0%",
+  "sha256": "b0681ccf432b880056cf7672d2cfd88ed8f82f46e4f45734b6cc2effe4d87c63",
+  "bytes": 34992
+}

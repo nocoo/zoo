@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "a。张大嘴巴读 a，金色小喇叭吹出响亮的声音。",
+  "rate": "+10%",
+  "sha256": "7022764a7289ba8550d2380527f409b7492a9d9b655ea6aa873f130f2bf3b9b8",
+  "bytes": 30384
+}

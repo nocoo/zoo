@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "ie。从 i 滑到 e 读 ie，拿着小铁锹去挖软软的沙子。",
+  "rate": "+10%",
+  "sha256": "53115573ce4b3ceecf429b175a17086422739464555236b6567a6d7682e795c4",
+  "bytes": 33264
+}

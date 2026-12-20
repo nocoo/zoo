@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "er。舌尖轻轻翘起读 er，戴上粉色毛绒耳罩暖暖的。",
+  "rate": "+10%",
+  "sha256": "42e2739cadc1213e4e2a3511314601e48eb80d73a4dc68a017776c03a315d276",
+  "bytes": 34560
+}

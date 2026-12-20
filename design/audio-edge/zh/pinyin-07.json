@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "b。双唇轻轻碰一碰读 b，摇一摇花花拨浪鼓。",
+  "rate": "+10%",
+  "sha256": "589eb2cda0b24947a9edfcb53ed7aa599460c9327fba6cf337fc856b0218a9e2",
+  "bytes": 30960
+}

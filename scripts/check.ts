@@ -15,12 +15,13 @@ import "./check-expansion.ts";
 import "./check-foundations.ts";
 import "./check-expansion-media.mjs";
 
-assert.equal(pictures.length, 360);
-assert.equal(categories.length, 15);
+assert.equal(pictures.length, 410);
+assert.equal(categories.length, 16);
 const counts = {
   animals: 60,
   numbers: 30,
   letters: 26,
+  pinyin: 50,
   colors: 10,
   shapes: 8,
   family: 7,
@@ -35,9 +36,9 @@ const counts = {
   places: 12,
 };
 const media = JSON.parse(readFileSync("src/media.json", "utf8"));
-assert.equal(Object.keys(media.audio).length, 360);
-assert.equal(Object.keys(media.transcripts).length, 360);
-assert.equal(Object.keys(media.images).length, 720);
+assert.equal(Object.keys(media.audio).length, 410);
+assert.equal(Object.keys(media.transcripts).length, 410);
+assert.equal(Object.keys(media.images).length, 820);
 const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8"));
 const skipMediaBytes = process.env.ZOO_SKIP_MEDIA_BYTES === "1";
 const trackedPublicFiles = skipMediaBytes ? getTrackedPublicFiles() : null;
@@ -114,7 +115,7 @@ function requirePicture(id: string) {
 }
 assert.ok(!pictures.some((p) => p.category === "numbers" && p.value !== undefined && p.value > 30));
 assert.ok(publicAssetExists("public/art/hero.webp"));
-assert.equal(pictures.filter((p) => p.imageLarge).length, 360);
+assert.equal(pictures.filter((p) => p.imageLarge).length, 410);
 assert.ok(pictures.every((p) => p.image && p.imageLarge));
 assert.equal(swipeStep(-90, 12), 1);
 assert.equal(swipeStep(90, 12), -1);
@@ -129,7 +130,7 @@ assert.equal(
   pictures.find((p) => p.id === "animals-01")?.englishDescription,
   "The lion has a fluffy mane around his neck, like a little scarf.",
 );
-assert.equal(pictures.filter((p) => p.englishDescription).length, 360);
+assert.equal(pictures.filter((p) => p.englishDescription).length, 410);
 assert.equal(
   englishAudioTranscript(requirePicture("animals-01")),
   "Lion. The lion has a fluffy mane around his neck, like a little scarf.",
@@ -188,4 +189,4 @@ try {
 } finally {
   Math.random = originalRandom;
 }
-console.log("检查通过：15 个分类、360 张内容卡、双语媒体、全部插画和数字读法。");
+console.log("检查通过：16 个分类、410 张内容卡、双语媒体、全部插画和数字读法。");

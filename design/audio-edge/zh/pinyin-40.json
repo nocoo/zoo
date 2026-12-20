@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "en。轻收前鼻读 en，陶土小花盆里长出了绿嫩芽。",
+  "rate": "+10%",
+  "sha256": "fdb88fe4a8928798b3fbc066e75877e7fccc90f1c405d46890e4a5347c58a775",
+  "bytes": 31392
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "z。平舌轻轻读 z，绿粽叶包着香香的小粽子。",
+  "rate": "+10%",
+  "sha256": "e89f87d29313fdafdfd713c48a9ef8855eb7a645707b3de9da459981e579394f",
+  "bytes": 29952
+}
