@@ -1,5 +1,5 @@
 {
-  "source_sha256": "e74f4b7ad3e606d0791c2f619053b4fc6e1564ae95b48ec2eb410fcd8ffbd5ed",
+  "source_sha256": "8bdf6da296ee10b44e953538b3a381f3feb34df2d029fe27dd14fb6a39cb73b2",
   "source": "design/art/symbols/2026-10-10/numbers-22/raw/generated.png",
   "processing": "Edge-connected paper normalization; native full-size lossless WebP; thumbnail downsampling only.",
   "files": [
@@ -9,8 +9,8 @@
         2048,
         1792
       ],
-      "bytes": 1817590,
-      "sha256": "567c9a22898a3dc17309e98110e290bef94773f8c1e67a8ef1c22cadf2cae3cd"
+      "bytes": 1592490,
+      "sha256": "3f7f56139943f32a3c1bc876329c14fd931d1edbad1d4eaec94d02f17dce1040"
     },
     {
       "path": "public/art/hd/numbers-22-thumb.webp",
@@ -18,8 +18,8 @@
         640,
         560
       ],
-      "bytes": 204860,
-      "sha256": "6ff29cdcffad36951236edd1b301d761e4d9d60dbc74f96eecb1090a59a2e55c"
+      "bytes": 166776,
+      "sha256": "5da86dd91d074e60c09627380c907f0e06a6af0ed67849abe2757806eb37d20f"
     }
   ]
 }

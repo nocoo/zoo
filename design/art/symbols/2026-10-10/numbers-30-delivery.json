@@ -1,5 +1,5 @@
 {
-  "source_sha256": "d602045ed5e646533d5910ee068ee88ade19d4f2f31f298143cd3bd9965b6c49",
+  "source_sha256": "33f0415e8aa74113e3b548d6bd26a96b10ef526738f7ec98b1eb106d79d02cd9",
   "source": "design/art/symbols/2026-10-10/numbers-30/raw/generated.png",
   "processing": "Edge-connected paper normalization; native full-size lossless WebP; thumbnail downsampling only.",
   "files": [
@@ -9,8 +9,8 @@
         2048,
         1792
       ],
-      "bytes": 2020294,
-      "sha256": "9fc77a25be6792a45e5c337c49ac613db236fe12e1bb43571d7cc8a436a2fdf7"
+      "bytes": 1873500,
+      "sha256": "c7c0d961104c5c66b6dce29fb5da1d5085ce8b762b2fb01c9eccb4b017881d97"
     },
     {
       "path": "public/art/hd/numbers-30-thumb.webp",
@@ -18,8 +18,8 @@
         640,
         560
       ],
-      "bytes": 236104,
-      "sha256": "d99b6e1e5797b2e2a4f094d8ba3ef739089c03fa57aa65bf9106a4727e391836"
+      "bytes": 221742,
+      "sha256": "c410e3879e820fb195a711644ea7f89c8fb3bad0c1570d12f37d078b46eb7afb"
     }
   ]
 }

@@ -200,7 +200,7 @@ for (const category of expansionCategories) {
 const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 assert.equal(digest(legacy), "3122ccf7aa66d863c7baee05fdefe64212aef6b508caa171b966225acc1baf5c");
 const legacyDigests = {
-  images: "9ff19a57b62ca33985a53bbd9195fd8f72c9e893b05af4175a01fdc6963095eb",
+  images: "c72269d0d1a0f0a3767c3f2010f4ee818fc3737cccbe0288e4ef1b9d62bfd36d",
   audio: "b6a6c11c56485da5145507f586bedb8f35a293ed28bab70041e6bdc32b4ef0ab",
   transcripts: "168766bdeb05c8a8a2191c77132d44f2ceb0a1d600fa937ac3584e16323772ad",
 };

@@ -1,38 +1,15 @@
 {
-	"status": "succeeded",
-	"finishedAt": "2026-10-10T13:52:55.499831+00:00",
-	"elapsedSeconds": 664.56,
-	"requestId": "91c1a253-b190-4432-8db1-87b6899c80d8",
-	"response": {
-		"created": 1791639797,
-		"background": "opaque",
-		"output_format": "png",
-		"quality": "high",
-		"size": "2048x1792",
-		"usage": {
-			"input_tokens": 3387,
-			"input_tokens_details": {
-				"image_tokens": 2952,
-				"text_tokens": 435
-			},
-			"output_tokens": 2858,
-			"output_tokens_details": {
-				"image_tokens": 2858,
-				"text_tokens": 0
-			},
-			"total_tokens": 6245
-		},
-		"data": [
-			{}
-		]
-	},
-	"output": {
-		"path": "raw/generated.png",
-		"width": 2048,
-		"height": 1792,
-		"bytes": 3555359,
-		"sha256": "d602045ed5e646533d5910ee068ee88ade19d4f2f31f298143cd3bd9965b6c49",
-		"nativeSizeMatchesRequest": true,
-		"rawResponseBytesPreserved": true
-	}
+  "status": "succeeded",
+  "finishedAt": "2026-12-20T01:58:22.200770+00:00",
+  "provider": "magpie",
+  "model": "group/gpt-image",
+  "output": {
+    "path": "raw/generated.png",
+    "width": 2048,
+    "height": 1792,
+    "bytes": 4344958,
+    "sha256": "33f0415e8aa74113e3b548d6bd26a96b10ef526738f7ec98b1eb106d79d02cd9",
+    "nativeSizeMatchesRequest": true,
+    "rawResponseBytesPreserved": true
+  }
 }

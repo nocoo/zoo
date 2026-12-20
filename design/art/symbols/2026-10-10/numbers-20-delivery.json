@@ -1,5 +1,5 @@
 {
-  "source_sha256": "fdb42b539b1aa4a7850e4b7ac543d7224468426968016350578b566c7f113fa8",
+  "source_sha256": "79abcd24b5d339d3b0da82613c1e4a7d50f10d3a9a794462ff5b9a15663c1d9c",
   "source": "design/art/symbols/2026-10-10/numbers-20/raw/generated.png",
   "processing": "Edge-connected paper normalization; native full-size lossless WebP; thumbnail downsampling only.",
   "files": [
@@ -9,8 +9,8 @@
         2048,
         1792
       ],
-      "bytes": 1772486,
-      "sha256": "e1a87423913838ae88e7123bce7cd2abaf820b1bfe897d73236df36537803d05"
+      "bytes": 1595596,
+      "sha256": "e10470fdbfa36377b1359059ea98a486face4fdddea070ab11abe126fbd7e30b"
     },
     {
       "path": "public/art/hd/numbers-20-thumb.webp",
@@ -18,8 +18,8 @@
         640,
         560
       ],
-      "bytes": 199346,
-      "sha256": "df42394c368aa24ec685f5ce0fea9ea84f75dfb3394ba9bcdd2016729522c425"
+      "bytes": 184522,
+      "sha256": "54083285ecae39c39d3e3cfc95abac87b29a59cdf35aae3c060a308f688eae35"
     }
   ]
 }

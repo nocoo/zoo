@@ -1,5 +1,5 @@
 {
-  "source_sha256": "53bb277bc56512ba3515a553234a5cdbd3fa92350d3a5e51cbce0483da14a5a9",
+  "source_sha256": "1461f0097d762b4cd8a9b66ca8d827ca6cfabc19c47cc3a7340dd745ae31023d",
   "source": "design/art/symbols/2026-10-10/numbers-14/raw/generated.png",
   "processing": "Edge-connected paper normalization; native full-size lossless WebP; thumbnail downsampling only.",
   "files": [
@@ -9,8 +9,8 @@
         2048,
         1792
       ],
-      "bytes": 1773710,
-      "sha256": "2c7a360ed52c0d6c1a1e44279f6e2bbd435a3bcf013b692ec6a27c411e0f5e9b"
+      "bytes": 1520478,
+      "sha256": "a0cb2c19a2c2bc6b81ac14a0bbc623a65beb9a61ab23377848ed7e99228012ad"
     },
     {
       "path": "public/art/hd/numbers-14-thumb.webp",
@@ -18,8 +18,8 @@
         640,
         560
       ],
-      "bytes": 192180,
-      "sha256": "b1586b5bd6ef6e3f07f4614ee544fbc2d7ccdacf1baa4a9f66b45cbba2e52b53"
+      "bytes": 171732,
+      "sha256": "31c1a977e8f347f5f92ba9a19eb09ba3f1b9cba7d861d715edc3397750d8b5fe"
     }
   ]
 }
