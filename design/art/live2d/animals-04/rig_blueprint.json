@@ -1,0 +1,182 @@
+{
+  "tail": {
+    "file": "layers/tail.webp",
+    "bbox": [
+      813,
+      577,
+      970,
+      718
+    ],
+    "center": [
+      891.5,
+      647.5
+    ],
+    "size": [
+      157,
+      141
+    ],
+    "bytes": 16790
+  },
+  "body": {
+    "file": "layers/body.webp",
+    "bbox": [
+      288,
+      418,
+      853,
+      904
+    ],
+    "center": [
+      570.5,
+      661.0
+    ],
+    "size": [
+      565,
+      486
+    ],
+    "bytes": 348740
+  },
+  "ear_l": {
+    "file": "layers/ear_l.webp",
+    "bbox": [
+      27,
+      232,
+      342,
+      608
+    ],
+    "center": [
+      184.5,
+      420.0
+    ],
+    "size": [
+      315,
+      376
+    ],
+    "bytes": 146660
+  },
+  "ear_r": {
+    "file": "layers/ear_r.webp",
+    "bbox": [
+      628,
+      187,
+      957,
+      562
+    ],
+    "center": [
+      792.5,
+      374.5
+    ],
+    "size": [
+      329,
+      375
+    ],
+    "bytes": 149892
+  },
+  "head_clean": {
+    "file": "layers/head_clean.webp",
+    "bbox": [
+      252,
+      165,
+      719,
+      598
+    ],
+    "center": [
+      485.5,
+      381.5
+    ],
+    "size": [
+      467,
+      433
+    ],
+    "bytes": 256042
+  },
+  "front_prop": {
+    "file": "layers/front_prop.webp",
+    "bbox": [
+      419,
+      395,
+      710,
+      695
+    ],
+    "center": [
+      564.5,
+      545.0
+    ],
+    "size": [
+      291,
+      300
+    ],
+    "bytes": 76490
+  },
+  "eye_l_open": {
+    "file": "layers/eye_l_open.webp",
+    "bbox": [
+      359,
+      415,
+      392,
+      461
+    ],
+    "center": [
+      375.5,
+      438.0
+    ],
+    "size": [
+      33,
+      46
+    ],
+    "bytes": 2308
+  },
+  "eye_r_open": {
+    "file": "layers/eye_r_open.webp",
+    "bbox": [
+      589,
+      391,
+      621,
+      437
+    ],
+    "center": [
+      605.0,
+      414.0
+    ],
+    "size": [
+      32,
+      46
+    ],
+    "bytes": 2160
+  },
+  "eye_l_closed": {
+    "file": "layers/eye_l_closed.webp",
+    "bbox": [
+      345,
+      420,
+      405,
+      456
+    ],
+    "center": [
+      375.0,
+      438.0
+    ],
+    "size": [
+      60,
+      36
+    ],
+    "bytes": 2444
+  },
+  "eye_r_closed": {
+    "file": "layers/eye_r_closed.webp",
+    "bbox": [
+      579,
+      396,
+      639,
+      430
+    ],
+    "center": [
+      609.0,
+      413.0
+    ],
+    "size": [
+      60,
+      34
+    ],
+    "bytes": 2286
+  }
+}

@@ -4119,6 +4119,57 @@
       "eye_r_closed": "/art/live2d/animals-01/eye_r_closed.webp?v=8dfd11f6fd291d63",
       "mouth_closed": "/art/live2d/animals-01/mouth_closed.webp?v=440c82e4741197dd",
       "mouth_open": "/art/live2d/animals-01/mouth_open.webp?v=e5451f313a3e079c"
+    },
+    "animals-02": {
+      "body": "/art/live2d/animals-02/body.webp?v=62156efcd32083a4",
+      "front_prop": "/art/live2d/animals-02/front_prop.webp?v=52b68148fa92cb3f",
+      "ear_l": "/art/live2d/animals-02/ear_l.webp?v=91de7e5494820a0a",
+      "ear_r": "/art/live2d/animals-02/ear_r.webp?v=113aed2b6103e66f",
+      "head_clean": "/art/live2d/animals-02/head_clean.webp?v=807dd116c6e1fae8",
+      "eye_l_open": "/art/live2d/animals-02/eye_l_open.webp?v=3640bd7a21f120e2",
+      "eye_r_open": "/art/live2d/animals-02/eye_r_open.webp?v=a38e91630039781b",
+      "eye_l_closed": "/art/live2d/animals-02/eye_l_closed.webp?v=79d4fb9d90d68516",
+      "eye_r_closed": "/art/live2d/animals-02/eye_r_closed.webp?v=7299ad3fc5f6f000",
+      "mouth_closed": "/art/live2d/animals-02/mouth_closed.webp?v=022380e95f82069c",
+      "mouth_open": "/art/live2d/animals-02/mouth_open.webp?v=480bda1f23c97319"
+    },
+    "animals-03": {
+      "tail": "/art/live2d/animals-03/tail.webp?v=d47f651ed75676c7",
+      "body": "/art/live2d/animals-03/body.webp?v=794d1e98b20658e1",
+      "ear_l": "/art/live2d/animals-03/ear_l.webp?v=5db6137ce6d1fa17",
+      "ear_r": "/art/live2d/animals-03/ear_r.webp?v=ef7721012fc62a84",
+      "head_clean": "/art/live2d/animals-03/head_clean.webp?v=8729c28e15c8f61d",
+      "eye_l_open": "/art/live2d/animals-03/eye_l_open.webp?v=3cb2e8b75167578c",
+      "eye_r_open": "/art/live2d/animals-03/eye_r_open.webp?v=bca4816d1abebce5",
+      "eye_l_closed": "/art/live2d/animals-03/eye_l_closed.webp?v=45ae87d2d83ee8d0",
+      "eye_r_closed": "/art/live2d/animals-03/eye_r_closed.webp?v=98378b4544ed355c",
+      "mouth_closed": "/art/live2d/animals-03/mouth_closed.webp?v=44eaa5dfaa418498",
+      "mouth_open": "/art/live2d/animals-03/mouth_open.webp?v=0c975724dd849215"
+    },
+    "animals-04": {
+      "tail": "/art/live2d/animals-04/tail.webp?v=a197fcb5783beb77",
+      "body": "/art/live2d/animals-04/body.webp?v=9d5727db70411ac4",
+      "ear_l": "/art/live2d/animals-04/ear_l.webp?v=a914e982f9ab5a27",
+      "ear_r": "/art/live2d/animals-04/ear_r.webp?v=1c0691ca421cb72f",
+      "head_clean": "/art/live2d/animals-04/head_clean.webp?v=1ea78c23de1421aa",
+      "front_prop": "/art/live2d/animals-04/front_prop.webp?v=314e6aa5f8242cc0",
+      "eye_l_open": "/art/live2d/animals-04/eye_l_open.webp?v=2d5573ebe082296e",
+      "eye_r_open": "/art/live2d/animals-04/eye_r_open.webp?v=ccbf0237ac9496eb",
+      "eye_l_closed": "/art/live2d/animals-04/eye_l_closed.webp?v=f76e1f34abd26305",
+      "eye_r_closed": "/art/live2d/animals-04/eye_r_closed.webp?v=82b81979824ff7de"
+    },
+    "animals-05": {
+      "tail": "/art/live2d/animals-05/tail.webp?v=0066ff0eb97d1a34",
+      "body": "/art/live2d/animals-05/body.webp?v=af427427dfafd278",
+      "ear_l": "/art/live2d/animals-05/ear_l.webp?v=a97ae5ed14ac412e",
+      "ear_r": "/art/live2d/animals-05/ear_r.webp?v=e1e8c3488bc474bb",
+      "head_clean": "/art/live2d/animals-05/head_clean.webp?v=d0d4009f498ec0e1",
+      "eye_l_open": "/art/live2d/animals-05/eye_l_open.webp?v=b08cc3c55b3e1aa1",
+      "eye_r_open": "/art/live2d/animals-05/eye_r_open.webp?v=7c02a2aabe4895f6",
+      "eye_l_closed": "/art/live2d/animals-05/eye_l_closed.webp?v=dd447edff1b15456",
+      "eye_r_closed": "/art/live2d/animals-05/eye_r_closed.webp?v=bf4425d69f6752e4",
+      "mouth_closed": "/art/live2d/animals-05/mouth_closed.webp?v=77bf1184955be62b",
+      "mouth_open": "/art/live2d/animals-05/mouth_open.webp?v=64c61d420bf72bce"
     }
   }
 }

@@ -1,0 +1,37 @@
+{
+  "pass": "pass2_expressions",
+  "layers": [
+    {
+      "file": "layer_00.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1569235,
+      "source": "pass2_v1 (eyes_open)"
+    },
+    {
+      "file": "layer_01.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1569984,
+      "source": "pass2_v1 (eyes_closed)"
+    },
+    {
+      "file": "layer_02.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1553035,
+      "source": "pass2_v1 (mouth_closed)"
+    },
+    {
+      "file": "layer_03.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 7548,
+      "source": "repair_v2 (mouth_open scaled 0.60x & aligned below nostrils)"
+    }
+  ]
+}

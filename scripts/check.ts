@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { getTrackedPublicFiles } from "./media-utils.ts";
 import { animalGroups, categories, chineseNumber, numberPinyin, pictures } from "../src/content.ts";
-import { live2dLayerPaths, live2dRigs } from "../src/live2d.ts";
+import {
+  LIVE2D_REQUIRED_LAYER_KEYS,
+  live2dLayerPaths,
+  live2dRigs,
+  type Live2DRig,
+} from "../src/live2d.ts";
 import { englishNumber } from "../src/english.ts";
 import { neighborImages } from "../src/neighbors.ts";
 import { swipeStep } from "../src/swipe.ts";
@@ -119,11 +124,60 @@ assert.ok(!pictures.some((p) => p.category === "numbers" && p.value !== undefine
 assert.ok(publicAssetExists("public/art/hero.webp"));
 for (const rig of live2dRigs) {
   requirePicture(rig.id);
-  for (const [key, path] of Object.entries(live2dLayerPaths(rig))) {
+  const layerSet = new Set(rig.layers);
+  assert.equal(layerSet.size, rig.layers.length, `Duplicate live2d layers in ${rig.id}`);
+  for (const requiredKey of LIVE2D_REQUIRED_LAYER_KEYS) {
+    assert.ok(
+      layerSet.has(requiredKey),
+      `Missing required live2d layer ${requiredKey} in ${rig.id}`,
+    );
+  }
+  if (layerSet.has("tail")) assert.ok(rig.pivots.tail, `Missing tail pivot in ${rig.id}`);
+  if (layerSet.has("mane")) assert.ok(rig.pivots.mane, `Missing mane pivot in ${rig.id}`);
+  if (layerSet.has("ear_l")) assert.ok(rig.pivots.earL, `Missing earL pivot in ${rig.id}`);
+  if (layerSet.has("ear_r")) assert.ok(rig.pivots.earR, `Missing earR pivot in ${rig.id}`);
+  if (layerSet.has("mouth_closed") || layerSet.has("mouth_open")) {
+    assert.ok(rig.pivots.mouth, `Missing mouth pivot in ${rig.id}`);
+  }
+  if (layerSet.has("front_prop")) {
+    assert.ok(rig.pivots.frontProp, `Missing frontProp pivot in ${rig.id}`);
+  }
+  const paths = live2dLayerPaths(rig);
+  assert.equal(Object.keys(paths).length, rig.layers.length);
+  assert.equal(Object.keys(media.live2d[rig.id]).length, rig.layers.length);
+  for (const [key, path] of Object.entries(paths)) {
+    assert.ok(path, `Missing live2d layer path: ${rig.id}/${key}`);
     assert.ok(publicAssetExists(`public${path}`), `Missing ${path}`);
     assert.ok(media.live2d[rig.id][key].startsWith(`${path}?v=`));
   }
 }
+const sampleOptionalRig: Live2DRig = {
+  id: "sample-optional",
+  canvasSize: 1024,
+  basePath: "/art/live2d/sample-optional",
+  layers: [...LIVE2D_REQUIRED_LAYER_KEYS, "front_prop"],
+  pivots: {
+    body: { x: 512, y: 880 },
+    neck: { x: 512, y: 540 },
+    eyeL: { x: 450, y: 420 },
+    eyeR: { x: 574, y: 420 },
+    frontProp: { x: 512, y: 510 },
+  },
+  frontPropAttach: "head",
+  earAmplitude: 1.6,
+  tailAmplitude: 1.2,
+  eyeCatchlight: false,
+  moteOrigin: { x: 512, y: 400 },
+};
+assert.deepEqual(Object.keys(live2dLayerPaths(sampleOptionalRig)), [
+  ...LIVE2D_REQUIRED_LAYER_KEYS,
+  "front_prop",
+]);
+assert.equal(live2dLayerPaths(sampleOptionalRig).mane, undefined);
+assert.equal(
+  live2dLayerPaths(sampleOptionalRig).front_prop,
+  "/art/live2d/sample-optional/front_prop.webp",
+);
 assert.equal(pictures.filter((p) => p.imageLarge).length, 410);
 assert.ok(pictures.every((p) => p.image && p.imageLarge));
 assert.equal(swipeStep(-90, 12), 1);

@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pictures } from "../src/content.ts";
-import { live2dLayerPaths, live2dRigs } from "../src/live2d.ts";
+import { LIVE2D_REQUIRED_LAYER_KEYS, live2dLayerPaths, live2dRigs } from "../src/live2d.ts";
 import {
   audioTranscript,
   englishAudioTranscript,
@@ -53,10 +53,22 @@ async function validateSparseMedia() {
       }
     }
   }
+  if (Object.keys(media.live2d ?? {}).length !== live2dRigs.length) {
+    throw new Error(`Expected ${live2dRigs.length} live2d entries in src/media.json`);
+  }
   for (const rig of live2dRigs) {
+    const layerSet = new Set(rig.layers);
+    for (const requiredKey of LIVE2D_REQUIRED_LAYER_KEYS) {
+      if (!layerSet.has(requiredKey)) {
+        throw new Error(`Missing required live2d layer ${requiredKey} in ${rig.id}`);
+      }
+    }
     const paths = live2dLayerPaths(rig);
     const rigEntries = media.live2d?.[rig.id];
     if (!rigEntries) throw new Error(`Missing media live2d entry: ${rig.id}`);
+    if (Object.keys(rigEntries).length !== rig.layers.length) {
+      throw new Error(`Expected ${rig.layers.length} live2d layers for ${rig.id}`);
+    }
     for (const [key, path] of Object.entries(paths)) {
       if (!trackedPublicFiles.has(`public${path}`)) {
         throw new Error(`Missing tracked live2d layer: public${path}`);
@@ -109,6 +121,12 @@ async function buildActive() {
   }
   const live2d = {};
   for (const rig of live2dRigs) {
+    const layerSet = new Set(rig.layers);
+    for (const requiredKey of LIVE2D_REQUIRED_LAYER_KEYS) {
+      if (!layerSet.has(requiredKey)) {
+        throw new Error(`Missing required live2d layer ${requiredKey} in ${rig.id}`);
+      }
+    }
     live2d[rig.id] = {};
     for (const [key, path] of Object.entries(live2dLayerPaths(rig))) {
       live2d[rig.id][key] = `${path}?v=${hash(await readFile(`public${path}`)).slice(0, 16)}`;
