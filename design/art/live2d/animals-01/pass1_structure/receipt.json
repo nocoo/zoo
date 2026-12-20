@@ -1,0 +1,40 @@
+{
+  "pass": "pass1_structure",
+  "layers": [
+    {
+      "file": "layer_00.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1897373
+    },
+    {
+      "file": "layer_01.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1752351
+    },
+    {
+      "file": "layer_02.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1932523
+    },
+    {
+      "file": "layer_03.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1786958
+    },
+    {
+      "file": "layer_04.png",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bytes": 1717344
+    }
+  ]
+}

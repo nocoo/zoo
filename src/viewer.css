@@ -94,6 +94,12 @@
 .viewer-stage:active {
   cursor: grabbing;
 }
+.viewer-stage.has-live2d {
+  cursor: pointer;
+}
+.viewer-stage.has-live2d:active {
+  cursor: pointer;
+}
 .viewer-art {
   width: 100%;
   height: 100%;
@@ -108,6 +114,13 @@
   min-height: 0;
   object-fit: contain;
   pointer-events: none;
+}
+.viewer-art .live2d-canvas {
+  opacity: 0;
+  transition: opacity 0.16s ease-out;
+}
+.viewer-art .live2d-canvas.is-ready {
+  opacity: 1;
 }
 .viewer-decor {
   z-index: 1;

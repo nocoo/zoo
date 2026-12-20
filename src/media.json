@@ -4104,5 +4104,21 @@
       "zh": "ying。整体直接读 ying，粉嫩嫩的五瓣小樱花轻轻飘落。",
       "en": "Cherry blossom. Read ying as one smooth sound, like a soft pink cherry blossom."
     }
+  },
+  "live2d": {
+    "animals-01": {
+      "tail": "/art/live2d/animals-01/tail.webp?v=efce933b41873805",
+      "body": "/art/live2d/animals-01/body.webp?v=e19734e1875be157",
+      "mane": "/art/live2d/animals-01/mane.webp?v=191bddaa1564e027",
+      "ear_l": "/art/live2d/animals-01/ear_l.webp?v=a302461d6e3f710a",
+      "ear_r": "/art/live2d/animals-01/ear_r.webp?v=a407db226480f265",
+      "head_clean": "/art/live2d/animals-01/head_clean.webp?v=12b670942611a6d0",
+      "eye_l_open": "/art/live2d/animals-01/eye_l_open.webp?v=9660a19c402f1113",
+      "eye_r_open": "/art/live2d/animals-01/eye_r_open.webp?v=0948040850a60417",
+      "eye_l_closed": "/art/live2d/animals-01/eye_l_closed.webp?v=524bb3cf03626858",
+      "eye_r_closed": "/art/live2d/animals-01/eye_r_closed.webp?v=8dfd11f6fd291d63",
+      "mouth_closed": "/art/live2d/animals-01/mouth_closed.webp?v=440c82e4741197dd",
+      "mouth_open": "/art/live2d/animals-01/mouth_open.webp?v=e5451f313a3e079c"
+    }
   }
 }

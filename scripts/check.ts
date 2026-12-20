@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { getTrackedPublicFiles } from "./media-utils.ts";
 import { animalGroups, categories, chineseNumber, numberPinyin, pictures } from "../src/content.ts";
+import { live2dLayerPaths, live2dRigs } from "../src/live2d.ts";
 import { englishNumber } from "../src/english.ts";
 import { neighborImages } from "../src/neighbors.ts";
 import { swipeStep } from "../src/swipe.ts";
@@ -39,6 +40,7 @@ const media = JSON.parse(readFileSync("src/media.json", "utf8"));
 assert.equal(Object.keys(media.audio).length, 410);
 assert.equal(Object.keys(media.transcripts).length, 410);
 assert.equal(Object.keys(media.images).length, 820);
+assert.equal(Object.keys(media.live2d).length, live2dRigs.length);
 const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8"));
 const skipMediaBytes = process.env.ZOO_SKIP_MEDIA_BYTES === "1";
 const trackedPublicFiles = skipMediaBytes ? getTrackedPublicFiles() : null;
@@ -115,6 +117,13 @@ function requirePicture(id: string) {
 }
 assert.ok(!pictures.some((p) => p.category === "numbers" && p.value !== undefined && p.value > 30));
 assert.ok(publicAssetExists("public/art/hero.webp"));
+for (const rig of live2dRigs) {
+  requirePicture(rig.id);
+  for (const [key, path] of Object.entries(live2dLayerPaths(rig))) {
+    assert.ok(publicAssetExists(`public${path}`), `Missing ${path}`);
+    assert.ok(media.live2d[rig.id][key].startsWith(`${path}?v=`));
+  }
+}
 assert.equal(pictures.filter((p) => p.imageLarge).length, 410);
 assert.ok(pictures.every((p) => p.image && p.imageLarge));
 assert.equal(swipeStep(-90, 12), 1);

@@ -42,7 +42,7 @@ if (process.env.ZOO_SKIP_MEDIA_BYTES === "1") {
       await mkdir(dirname(destination), { recursive: true });
       await symlink(join(repository, `public${path}`), destination);
     }
-    for (const path of ["design", "public/audio", "public/audio-edge"]) {
+    for (const path of ["design", "public/audio", "public/audio-edge", "public/art/live2d"]) {
       await symlink(join(repository, path), join(root, path), "dir");
     }
     const valid = build();

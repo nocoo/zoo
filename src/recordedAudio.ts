@@ -1,4 +1,4 @@
-export function createRecordedAudio(onError: (message: string) => void) {
+export function createRecordedAudio(onError: (message: string) => void, onEnd?: () => void) {
   let active: HTMLAudioElement | null = null;
 
   function stop() {
@@ -26,6 +26,11 @@ export function createRecordedAudio(onError: (message: string) => void) {
     const audio = new Audio(url);
     active = audio;
     audio.addEventListener("error", () => fail(audio, audio.error));
+    audio.addEventListener("ended", () => {
+      if (active !== audio) return;
+      active = null;
+      onEnd?.();
+    });
     audio.play().catch((error) => fail(audio, error));
   }
 

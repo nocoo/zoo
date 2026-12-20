@@ -31,12 +31,19 @@ export function useIsland() {
     language: "zh" | "en";
     text: string;
   } | null>(null);
+  const [speaking, setSpeaking] = useState(false);
   const player = useRef<ReturnType<typeof createRecordedAudio> | null>(null);
   if (!player.current)
-    player.current = createRecordedAudio((error) => {
-      setMessage(error);
-      setNarration(null);
-    });
+    player.current = createRecordedAudio(
+      (error) => {
+        setMessage(error);
+        setNarration(null);
+        setSpeaking(false);
+      },
+      () => {
+        setSpeaking(false);
+      },
+    );
 
   useEffect(() => {
     if (!message) return;
@@ -47,6 +54,7 @@ export function useIsland() {
   const stopSpeech = useCallback(() => {
     player.current?.stop();
     setNarration(null);
+    setSpeaking(false);
   }, []);
 
   useEffect(() => {
@@ -78,6 +86,7 @@ export function useIsland() {
     const recordings: Record<string, { zh: string; en: string }> = media.audio;
     const transcripts: Record<string, { zh: string; en: string }> = media.transcripts;
     setNarration({ language, text: transcripts[picture.id][language] });
+    setSpeaking(true);
     player.current?.play(recordings[picture.id][language]);
   }
 
@@ -148,6 +157,7 @@ export function useIsland() {
     items,
     viewerItems,
     narration,
+    speaking,
     chooseCategory,
     openPicture,
     closePicture,

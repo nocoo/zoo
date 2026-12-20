@@ -11,6 +11,8 @@ import {
   StarIcon,
 } from "naive-icons";
 import { Illustration } from "./Illustration";
+import { Live2DStage } from "./Live2DStage";
+import { getLive2DRig } from "./live2d";
 import type { useIsland } from "./useIsland";
 import { swipeStep } from "./swipe";
 import { neighborImages } from "./neighbors";
@@ -28,6 +30,12 @@ export function PictureViewer({ island }: { island: ReturnType<typeof useIsland>
   const closing = useRef(false);
   const exitAnimation = useRef<Animation | null>(null);
   const picture = island.selected;
+  const rig = getLive2DRig(picture.id);
+  const [tapState, setTapState] = useState<{ id: string; count: number }>({
+    id: picture.id,
+    count: 0,
+  });
+  const actionTrigger = tapState.id === picture.id ? tapState.count : 0;
   const narration = island.narration;
   const transcripts: Record<string, { zh: string; en: string }> = media.transcripts;
   const index = island.viewerItems.findIndex((item) => item.id === picture.id);
@@ -101,8 +109,17 @@ export function PictureViewer({ island }: { island: ReturnType<typeof useIsland>
     if (!start || start.id !== event.pointerId) return;
     gesture.current = null;
     setOffset(0);
-    const step = swipeStep(event.clientX - start.x, event.clientY - start.y);
-    if (step && island.viewerItems.length > 1) island.move(step);
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    const step = swipeStep(dx, dy);
+    if (step && island.viewerItems.length > 1) {
+      island.move(step);
+    } else if (rig && Math.hypot(dx, dy) < 12) {
+      setTapState((prev) => ({
+        id: picture.id,
+        count: prev.id === picture.id ? prev.count + 1 : 1,
+      }));
+    }
   }
 
   return (
@@ -151,7 +168,7 @@ export function PictureViewer({ island }: { island: ReturnType<typeof useIsland>
         />
       </header>
       <div
-        className="viewer-stage"
+        className={`viewer-stage${rig ? " has-live2d" : ""}`}
         onPointerDown={(event) => {
           if (!event.isPrimary || event.button !== 0) return;
           gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -189,7 +206,11 @@ export function PictureViewer({ island }: { island: ReturnType<typeof useIsland>
           className="viewer-art"
           style={{ transform: `translateX(${offset}px)` }}
         >
-          <Illustration picture={picture} large />
+          {rig ? (
+            <Live2DStage rig={rig} actionTrigger={actionTrigger} speaking={island.speaking} />
+          ) : (
+            <Illustration picture={picture} large />
+          )}
         </div>
       </div>
       <footer className="viewer-footer">

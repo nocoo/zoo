@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pictures } from "../src/content.ts";
+import { live2dLayerPaths, live2dRigs } from "../src/live2d.ts";
 import {
   audioTranscript,
   englishAudioTranscript,
@@ -52,6 +53,19 @@ async function validateSparseMedia() {
       }
     }
   }
+  for (const rig of live2dRigs) {
+    const paths = live2dLayerPaths(rig);
+    const rigEntries = media.live2d?.[rig.id];
+    if (!rigEntries) throw new Error(`Missing media live2d entry: ${rig.id}`);
+    for (const [key, path] of Object.entries(paths)) {
+      if (!trackedPublicFiles.has(`public${path}`)) {
+        throw new Error(`Missing tracked live2d layer: public${path}`);
+      }
+      if (!rigEntries[key]?.startsWith(`${path}?v=`)) {
+        throw new Error(`Invalid media live2d entry: ${rig.id}/${key}`);
+      }
+    }
+  }
   await verifyArtMaps(media.images);
   console.log("媒体清单校验通过（ZOO_CI_SPARSE_MEDIA=1）：复用已提交的 src/media.json。");
 }
@@ -93,7 +107,17 @@ async function buildActive() {
       transcripts[picture.id][language] = metadata.text;
     }
   }
-  await writeFile("src/media.json", `${JSON.stringify({ images, audio, transcripts }, null, 2)}\n`);
+  const live2d = {};
+  for (const rig of live2dRigs) {
+    live2d[rig.id] = {};
+    for (const [key, path] of Object.entries(live2dLayerPaths(rig))) {
+      live2d[rig.id][key] = `${path}?v=${hash(await readFile(`public${path}`)).slice(0, 16)}`;
+    }
+  }
+  await writeFile(
+    "src/media.json",
+    `${JSON.stringify({ images, audio, transcripts, live2d }, null, 2)}\n`,
+  );
   console.log(
     "媒体清单已生成：图片内容版本号、Gemini 优先的中英文静态录音，数字与字母保留 Edge 录音。",
   );
