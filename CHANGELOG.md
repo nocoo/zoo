@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.8.2 - 2026-12-20
+
+- Migrate tooling and CI to Bun 1.5.0 and `nocoo/base-ci` `v2026.29`.
+- Replace numbers 11–30 artwork with unique objects and add the 50-card pinyin learning category (`410` total cards across `16` categories).
+- Integrate Live2D animation viewer and add Live2D rigs for animals 1–25 alongside `zoo-live2d` workflow documentation.
+- Align `scripts.check` to pure static S1+S2 verification (`format` + `lint` + `typecheck`) and move content/asset validation (`bun scripts/check.ts`) to `scripts.check:assets`.
+
 ## v1.8.1 - 2026-12-19
 
 - Bump pinned `nocoo/base-ci` workflows and actions to `v2026.27` (`a8a318475855`) and Node.js to `26.15.1` (addresses CVE-2026-143945).
