@@ -31,3 +31,7 @@ Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.y
 
 - `L1 Unit`: check scripts, no coverage floor (`ZOO_SKIP_MEDIA_BYTES=1` in CI); iPhone PWA/offline and listening reviews are `manual`.
 - `L2 Runtime`, `L3 Integration`, `L4 E2E`: `N/A` (static Worker, no backend API, no CI Playwright suite).
+
+## Skills
+
+- `zoo-live2d` ([SKILL.md](.agents/skills/zoo-live2d/SKILL.md)): Decompose cards with Nano Banana 3, run 1:1/solo QA, and rig 2.5D Live2D animations.
