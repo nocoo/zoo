@@ -6,7 +6,7 @@ import { setTimeout } from "node:timers/promises";
 const [origin, expected] = process.argv.slice(2);
 assert.ok(
   origin && /^[a-f0-9]{40}$/.test(expected),
-  "Usage: node scripts/verify-deployment.mjs <origin> <commit-sha>",
+  "Usage: bun scripts/verify-deployment.mjs <origin> <commit-sha>",
 );
 for (let attempt = 0; ; attempt++) {
   try {

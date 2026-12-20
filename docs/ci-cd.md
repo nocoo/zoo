@@ -13,14 +13,14 @@ Never copy local Cloudflare OAuth access or refresh tokens into CI, and never pl
 ## Verify Latest Main
 
 ```sh
-gh run list --repo nocoo/zoo --branch main --workflow ci.yml
+gh run list --repo nocoo/zoo --branch main --workflow pipeline.yml
 gh run watch <run-id> --repo nocoo/zoo --exit-status
 ```
 
 Check that the selected run's head SHA matches current remote main. The post-deploy verifier requests `/api/live` with a cache-busting query, verifies JSON, no-store, health and exact commit SHA, then compares deployed HTML, manifest, Apple icon, service worker and one HD image with the actual build bytes. Failures block a successful CD result; skipped deployments do not establish publication.
 
 ```sh
-node scripts/verify-deployment.mjs https://zoo.hexly.ai <full-commit-sha>
+bun scripts/verify-deployment.mjs https://zoo.hexly.ai <full-commit-sha>
 ```
 
 This command requires `.cloudflare/output/v1/workers/default/assets/` from that exact committed revision. Prefer Actions logs as evidence over rebuilding from an unrelated or dirty local tree. To retry after fixing the secret, rerun the latest main workflow from GitHub Actions rather than deploying an older successful build.

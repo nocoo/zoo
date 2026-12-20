@@ -46,7 +46,7 @@ jobs:
       environment: production
       concurrency-group: zoo-production
       timeout-minutes: 20
-      verify-command: node scripts/verify-deployment.mjs https://zoo.hexly.ai "$SOURCE_SHA"
+      verify-command: bun scripts/verify-deployment.mjs https://zoo.hexly.ai "$SOURCE_SHA"
       verify-retries: 6
       verify-retry-seconds: 5
     secrets:

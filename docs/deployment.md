@@ -1,4 +1,6 @@
-# Initial Deployment
+# Initial Deployment (Historical Record)
+
+> Historical snapshot from the initial 2026-10-09 Wrangler/npm deployment. For the current Bun 1.5 + Cloudflare CLI (`cf` / `cloudflare.config.ts`) CI/CD workflow, see [CI and automatic deployment](ci-cd.md).
 
 - Date: 2026-10-09
 - Application revision: `3c90de8`
