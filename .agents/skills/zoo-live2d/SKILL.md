@@ -9,129 +9,152 @@ Turn any static Zoo card illustration (`public/art/{hd,expansion,foundations,pin
 
 Design principles adapt [`live2d-forge`](https://github.com/pengx17/live2d-forge) (amodal occlusion-free decomposition, 1:1 light/dark solo QA, secondary spring inertia) to Zoo's zero-dependency Canvas2D runtime (`src/live2d.ts` + `src/Live2DStage.tsx`), ensuring identical 60fps playback across desktop, iPhone Safari, and macOS `WKWebView`.
 
-## 1. Prerequisites & Tooling Rules
+## 1. Nano Banana 3 Native Multi-Layer Method & Prerequisites
 
-- **Layer model**: Always use **Nano Banana 3** via local Magpie (`POST http://127.0.0.1:3425/v1/images/edits`, `model="group/gemini-image"`, `background="transparent"`, `output_format="png"`). Never silently fall back to GPT Image or green-screen JPEG keying; if Magpie is unreachable or returns an error, report it and stop before retrying.
-- **Image processing**: Run Pillow helpers via `uv run --with pillow --no-project python ...`.
-- **Approval boundary**: Generating layers calls the Magpie Nano Banana 3 endpoint; confirm batch scope with the owner before fanning out multiple cards.
-- **Provenance**: Keep raw Nano Banana 3 RGBA PNGs, `receipt.json`, and `rig_blueprint.json` under `design/art/live2d/<id>/`; export lossless delivery WebPs under `public/art/live2d/<id>/`.
+- **Why Nano Banana 3 multi-layer**: Instead of generating opaque cutouts and chromakeying a background (which creates dark/cream edge halos and loses watercolor translucency), Nano Banana 3 natively decomposes one input illustration into **multiple pixel-aligned 4-channel RGBA PNGs** (`color_type == 6`) in a single edit request.
+- **Endpoint & parameters**: Call local Magpie's OpenAI-compatible image-edit endpoint directly:
+  - `POST http://127.0.0.1:3425/v1/images/edits` (`Authorization: Bearer magpie`)
+  - Multipart fields: `model="group/gemini-image"`, `size="1024x1024"`, `background="transparent"`, `output_format="png"`, `n="1"`, `image[]=<padded 2048x2048 source PNG>`, and `prompt=<numbered layer specification>`.
+  - The response `data[]` array returns one base64 PNG per requested layer in order (`layer_00.png`, `layer_01.png`, ...). Every returned PNG **must** be verified as `1024x1024` 4-channel RGBA (`color_type == 6`).
+  - Never silently fall back to another image model or opaque/green-screen keying; if Magpie is unreachable or errors, report it and stop before retrying.
+- **Square coordinate prep**: Zoo full illustrations are `2048x1792` (`8:7`). Pad `+128 px` top and bottom with paper `#faf6e8` to a `2048x2048` square (`source_sq.png`) so every `1024x1024` Nano Banana 3 output stays 1:1 pixel-locked to the original card.
+- **Concurrency & timeout control**:
+  - Run **1 Magpie request at a time per worker** (sequential Pass 1, then Pass 2; peak ≤5 active calls across a parallel batch) to avoid tripping upstream proxy HTTP/2 connection resets.
+  - When Pass 1 requires 4–5 detailed layers, **split Pass 1 into two fast sequential sub-calls** of 2–3 layers each (e.g. `tail + body + front_prop`, then `ears + head_clean`) so every request finishes well under the ~3m30s HTTP/2 stream window.
+- **Image processing**: Run Pillow scripts via `uv run --with pillow --no-project python ...`.
+- **Approval boundary & provenance**: Confirm batch scope with the owner before fanning out multiple cards. Keep raw Nano Banana 3 RGBA PNGs, `receipt.json`, repair artifacts, and `rig_blueprint.json` under `design/art/live2d/<id>/`; export cleaned lossless WebPs (`method=6`) under `public/art/live2d/<id>/`.
 
-## 2. Semantic Layer Blueprint (2-Pass Decomposition)
+## 2. Inspect Source & Freeze Layer Blueprint
 
-Freeze draw order (`layers`), occlusion underlap, and skeletal attachment **before** calling Nano Banana 3. Keep every card on a centered `1024x1024` RGBA coordinate space derived from Zoo's native `2048x1792` full image padded onto `#faf6e8` (`+128 px` top and bottom on `2048x2048`).
+Always inspect the source illustration (`public/art/{hd,expansion,foundations,pinyin}/<id>-full.webp`) visually **before** writing prompts to verify exact eye count (1 vs 2), resting mouth visibility, tail/wings/props, and whether painted eye highlights already exist.
 
-### Pass 1 — Structural Layers (5 aligned RGBA PNGs, occlusion-free)
+### Supported Layer Keys & Exact Draw Order
 
-Request all structural parts in ONE `group/gemini-image` call with explicit **amodal fill & underlap** rules so motion never exposes background seams:
+`src/live2d.ts` and `src/Live2DStage.tsx` support **4 required** and **9 optional** layers, drawn back-to-front in this exact order:
 
-| Index | Layer | Purpose & Mandatory Occlusion Contract |
+1. `tail` *(optional)* — Trailing appendage (tail, fluke, bird tail, or back wings behind thorax).
+2. `body` **(required)** — Torso + limbs/feet planted cleanly, with a solid convex upper-neck dome behind `head_clean`.
+3. `ear_l` / `ear_r` when `earAttach: "body"` *(optional)* — Body-attached flippers or side wings (e.g. penguin, owl, chick).
+4. `front_prop` when `frontPropAttach: "body"` *(optional)* — Foreground prop anchored to the torso (e.g. bamboo, waving arm, acorn, eucalyptus twig, folded bird wing).
+5. `mane` *(optional)* — Solid continuous backing layer behind the face with lagged spring inertia (e.g. lion mane).
+6. **Head group** (rotates around `pivots.neck` with 2.5D parallax):
+   - `ear_l` / `ear_r` when `earAttach: "head"` *(default, optional)* — Head-attached ears, horns, antennae, or snail eye-stalks.
+   - `head_clean` **(required)** — Expressionless head/face base (contour, muzzle, nose, cheeks, whiskers) with eyes and mouth cleanly inpainted out.
+   - `eye_l_open` / `eye_l_closed` **(required)** and `eye_r_open` / `eye_r_closed` *(optional; omit both + `pivots.eyeR` for 1-eye side profiles)*.
+   - `mouth_closed` / `mouth_open` *(both optional; include `pivots.mouth` if either is present)*.
+   - `front_prop` when `frontPropAttach: "head"` *(optional)* — Head-attached foreground feature (e.g. elephant trunk).
+
+### Silhouette Archetypes (Pick What Fits 1:1)
+
+| Archetype | Layer & Flag Pattern | Examples |
 | --- | --- | --- |
-| `00` | `tail` | Trailing appendage (tail / ribbon / fin). Extend root **~30 px inward** behind the hip/body so rotation never exposes a cut stump. |
-| `01` | `body` | Torso + limbs/paws with feet planted cleanly. No head, collar/mane, ears, or tail. Inpaint and extend upper neck/shoulders **~50 px upward** behind the head/mane so breathing and nodding never leave a gap. |
-| `02` | `mane` | Backing layer behind the face (mane / back-hair / shell / hood / wings). **CRITICAL: 100% SOLID, CONTINUOUS FILL** across the center — explicitly forbid any hollow face-shaped cutout or transparent center hole. |
-| `03` | `ears` | Both bilateral appendages (`ear_l` + `ear_r`, or left/right wings/horns) cleanly separated horizontally on pure alpha. Extend each base **~15 px inward** so rotating an ear stays tucked behind the head. |
-| `04` | `head_clean` | Expressionless face/head base (head contour, muzzle, nose, cheeks) — **NO ears, NO eyes, NO mouth**. Cleanly inpaint fur/skin gouache grain over the eye and mouth regions. |
+| Classic mammal | `tail`, `body`, `ear_l`/`ear_r`, `head_clean`, 2 eyes, `mouth_closed`/`mouth_open` (+ `mane` if fluffy collar) | Lion, Cat, Dog, Tiger, Fox, Pig, Zebra |
+| Tailless mammal | Omit `tail` (do not ship blank layers) | Bear, Panda, Koala |
+| Held / foreground prop | Add `front_prop` + `frontPropAttach: "body"` (or `"head"` for trunk); inpaint solid torso/face behind it | Panda bamboo, Monkey waving arm, Squirrel acorn, Koala twig, Duck/Goose folded wing, Elephant trunk |
+| Body-attached wings / flippers | Put left/right wings in `ear_l`/`ear_r` with `earAttach: "body"` and `earAmplitude: 1.5–1.7` | Penguin, Owl, Chick |
+| 1-eye side profile | Emit ONLY `eye_l_open` + `eye_l_closed`; omit `eye_r_open`, `eye_r_closed`, and `pivots.eyeR` | Dolphin, Butterfly |
+| Mouthless resting face | Either omit mouth entirely (trunk/snout covers it) OR emit `mouth_open` only (no `mouth_closed`, keeping rest 100% 1:1 while enabling laugh/lip-sync) | Elephant (no mouth), Butterfly (`mouth_open` only) |
+| Painted eye catchlights | Set `eyeCatchlight: false` so runtime skips procedural white dots over original painted highlights | Panda, Monkey, Owl, Goose, Butterfly, Snail |
 
-### Pass 2 — Facial Expressions (4 aligned RGBA PNGs, pixel-locked to original)
+### Multi-Layer Prompt Contracts (Amodal Underlap)
 
-Run a second independent `group/gemini-image` call referencing the exact same padded original square so eye/mouth pixel coordinates stay 1:1 locked:
+Request structural layers in Pass 1 (or split Pass 1a/1b of 2–3 layers each) and facial expressions in Pass 2, always passing the exact same `source_sq.png` reference so every layer stays pixel-locked:
 
-| Index | Layer | Purpose & Purity Contract |
-| --- | --- | --- |
-| `00` | `eyes_open` | ONLY the original open eyes at exact pixel coordinates on pure alpha. Zero skin, nose, cheeks, or brows. |
-| `01` | `eyes_closed` | ONLY two warm dark-brown smiling upturned closed-eye arcs (`◠ ◠`) matching the original illustration's stroke weight and gouache texture, centered on the exact open-eye positions. |
-| `02` | `mouth_closed` | ONLY the exact original resting smile stroke directly below the nose (no nose, muzzle, or cheeks). |
-| `03` | `mouth_open` | ONLY a friendly open laughing/speaking mouth anchored right under the nose (matching upper stroke curving down into warm coral-red interior + soft pink tongue) on pure alpha. |
+- **Pass 1 — Structural Layers (occlusion-free underlap)**:
+  - `tail`: Extend root **+30–40 px inward** behind the hip/body so ±20° wagging never exposes a cut stump.
+  - `body`: Remove head, ears, tail, and foreground props; extend a **solid convex neck/shoulder dome +45–55 px** behind `head_clean` (never a hollow hole, and keep it tucked inside the head silhouette so tilting never shows a double head).
+  - `mane` *(if used)*: Explicitly require **100% SOLID, CONTINUOUS FILL** across the center — forbid any hollow face-shaped cutout.
+  - `ears` / `wings` / `stalks`: Generate both bilateral parts separated cleanly on pure alpha; extend each base **+15–25 px inward** behind the parent contour.
+  - `front_prop` *(if used)*: Isolate prop (plus gripping paws if attached) cleanly with rounded/feathered shoulder taper where it meets the body/face.
+  - `head_clean`: Full expressionless head with **NO ears/stalks, NO eyes, NO mouth** — smoothly inpaint fur/skin watercolor grain over eye and mouth areas while preserving nose, cheeks, and whiskers.
+- **Pass 2 — Facial Expressions (pixel-locked purity)**:
+  - `eyes_open`: ONLY the original open eye(s) at exact pixel coordinates on pure alpha (zero skin, nose, cheeks, or brows).
+  - `eyes_closed`: ONLY warm dark-brown smiling upturned arcs (`◠ ◠`, or warm cream arcs on dark patches like panda) matching the illustration's stroke weight, centered exactly on `eyes_open`.
+  - `mouth_closed` *(when original has a visible resting mouth/beak)*: ONLY the exact 1:1 original resting smile/beak at exact coordinates (zero nose or muzzle).
+  - `mouth_open` *(when speaking/laughing mouth is used)*: ONLY a friendly open laughing mouth or open chirping beak anchored directly beneath the nose/upper-bill on pure alpha.
 
-> **Adapting non-lion silhouettes**: Keep the 12-key contract when the subject has a backing/tail/ears (e.g. fox, bear, cat, dog, bunny, panda, tiger, squirrel). For subjects lacking a mane or tail (e.g. panda, penguin, frog), either repurpose `mane` for a soft back-silhouette/scarf/wings or omit unused parts by extending `Live2DRig` with optional layer keys rather than shipping blank placeholder textures.
+## 3. Running Decomposition, QA Boards & Export
 
-## 3. Running the Decomposition & QA Scripts
-
-Bundled scripts live under `.agents/skills/zoo-live2d/scripts/`:
+Bundled helper scripts live under `.agents/skills/zoo-live2d/scripts/`:
 
 ```bash
-# 1. Pad source WebP to 2048x2048 (#faf6e8) and run Pass 1 + Pass 2 via Magpie Nano Banana 3
+# 1. Pad source WebP to 2048x2048 (#faf6e8) and run Pass 1, then Pass 2 sequentially
 python3 .agents/skills/zoo-live2d/scripts/prepare_and_decompose.py \
-  --id animals-02 \
-  --source public/art/hd/animals-02-full.webp \
-  --pass1-prompt /path/to/pass1.txt \
-  --pass2-prompt /path/to/pass2.txt \
-  --work-dir /tmp/zoo-live2d/animals-02
+  --id animals-06 \
+  --source public/art/hd/animals-06-full.webp \
+  --pass1-prompt /tmp/zoo-live2d/animals-06/pass1.txt \
+  --work-dir /tmp/zoo-live2d/animals-06
 
-# 2. Generate the 3 QA boards (Pass 1 dark/light solo, Pass 2 zoomed solo, 3-panel 1:1 compare)
-uv run --with pillow --no-project python \
-  .agents/skills/zoo-live2d/scripts/inspect_and_export.py \
-  --work-dir /tmp/zoo-live2d/animals-02 \
-  --face-crop 256,200,820,764
+python3 .agents/skills/zoo-live2d/scripts/prepare_and_decompose.py \
+  --id animals-06 \
+  --source public/art/hd/animals-06-full.webp \
+  --pass2-prompt /tmp/zoo-live2d/animals-06/pass2.txt \
+  --work-dir /tmp/zoo-live2d/animals-06
 ```
 
-### Mandatory Visual Inspection Gate (Before Export)
-
-Inspect all three generated boards (`inspect_pass1_solo.png`, `inspect_pass2_solo.png`, `inspect_composite.png`) before exporting into the repo:
-
-1. **Channel & alpha check**: Every layer in `receipt.json` MUST be `color_type == 6` (4-channel RGBA) with clean transparency (`eyes_*` / `mouth_*` typically 98.5–99.8% transparent).
-2. **Dark/light solo board (`#1E2228` vs `#faf6e8`)**:
-   - Zero grey/cream halo or opaque box fringe on `#1E2228`.
-   - `mane` / backing layer MUST be solid-filled (zero hollow face cutout).
-   - `body` upper neck and `tail` root show visible underlap extension.
-   - `head_clean` has zero leftover eye smudges or mouth ghosts.
-3. **Zoomed expression solo board**:
-   - `eyes_open`, `eyes_closed`, `mouth_closed`, `mouth_open` contain ONLY eye/mouth pigment (zero nose, muzzle, or cheek bleed).
-4. **3-panel 1:1 comparison (`Orig | Rest Composite | Happy/Open Composite`)**:
-   - **Orig vs Rest** must match 1:1 in color, brushwork grain, and alignment.
-   - **Happy/Open** (`eyes_closed` + `mouth_open`) must sit cleanly centered under the nose with natural proportions.
-5. **Occlusion repair (max 1–2 rounds)**: If a backing layer still copies a face cutout or foreground imprint, isolate that layer in a targeted single-part prompt emphasizing `100% SOLID CONTINUOUS FILL` and re-check the 3 boards. Do not ship hollow backing layers.
-
-### Deterministic Split, Pivot Measurement & Export
-
-Once the 3 boards pass inspection, run `--export` with the exact horizontal midline (`--split-x`) that cleanly separates left/right ears and eyes:
+For fixed 12-layer lion-style cards, `inspect_and_export.py` builds the 3 QA boards and exports WebPs directly:
 
 ```bash
 uv run --with pillow --no-project python \
   .agents/skills/zoo-live2d/scripts/inspect_and_export.py \
-  --work-dir /tmp/zoo-live2d/animals-02 \
-  --id animals-02 \
+  --work-dir /tmp/zoo-live2d/animals-06 \
+  --face-crop 256,200,820,764
+
+uv run --with pillow --no-project python \
+  .agents/skills/zoo-live2d/scripts/inspect_and_export.py \
+  --work-dir /tmp/zoo-live2d/animals-06 \
+  --id animals-06 \
   --split-x 512 \
   --export
 ```
 
-`--export` automatically:
-1. Strips faint alpha noise (`alpha <= 8` → `0`) for tight bounding boxes.
-2. Splits bilateral `ears`, `eyes_open`, and `eyes_closed` into `ear_l`/`ear_r`, `eye_l_open`/`eye_r_open`, `eye_l_closed`/`eye_r_closed`.
-3. Saves all 12 lossless WebPs (`method=6`) to `public/art/live2d/<id>/`.
-4. Saves raw PNGs, receipts, and measured `rig_blueprint.json` to `design/art/live2d/<id>/`.
-5. Prints a suggested `pivots` block computed from exact pixel bounding boxes.
+For cards with optional layer sets (missing `mane`/`tail`, `front_prop`, `earAttach: "body"`, 1-eye, or `mouth_open`-only), write a short per-card Pillow helper in `/tmp/zoo-live2d/<id>/` that follows the exact same alpha cleanup (`alpha <= 8 -> 0`), splitting, QA board generation, motion stress check, WebP export (`lossless=True, method=6`), and `rig_blueprint.json` output.
+
+### Mandatory Visual Inspection Gate (Before Export)
+
+Visually inspect all generated QA boards before exporting into the repo:
+
+1. **Channel & alpha check**: Every raw PNG in `receipt.json` MUST be `1024x1024` `color_type == 6` RGBA (`eyes_*`/`mouth_*` typically 98.5–99.8% transparent).
+2. **Dark/light solo board (`#1E2228` vs `#faf6e8`)**:
+   - Zero grey/cream halo or opaque box fringe on `#1E2228`.
+   - Solid underlap on `body` upper neck, `tail` root, ear/wing bases, and `mane` (zero hollow cutouts).
+   - `head_clean` has zero leftover eye smudges or mouth ghosts.
+3. **Zoomed expression solo board**: `eyes_*` and `mouth_*` contain ONLY eye/mouth/beak pigment (zero nose, muzzle, or cheek bleed).
+4. **3-panel 1:1 comparison (`Orig | Rest Composite | Happy/Open Composite`)**:
+   - **Orig vs Rest** matches 1:1 in color, scale, gouache grain, and silhouette.
+   - **Happy/Open** sits cleanly anchored under the nose with natural proportions.
+5. **Motion stress test**: Render extreme poses (`±10°` head tilt, `±14 px` nod/shift, `±18°` ears/wings/tail/props, open mouth) on `#faf6e8` to prove zero exposed gaps, double-head domes, or back-edge notches.
+6. **Targeted repairs vs deterministic trims**:
+   - Run **at most 1 targeted Nano Banana 3 repair round** for only the flawed layer(s) when a part has scale drift, a hollow cutout, ghosting, or misaligned expression.
+   - When visible resting pixels are already 1:1 and only hidden/feathered underlap needs shaping (e.g. trimming an oversized `body` neck dome behind `head_clean`, trimming stray blurred overhang outside a `tail` contour, or splitting diagonal antennae via connected components instead of a vertical `split_x`), apply a **deterministic Pillow alpha mask** and save the trimmed PNG + receipt in `design/art/live2d/<id>/` rather than burning extra API calls.
+7. **Clean bilateral split**: Verify `0` non-zero alpha pixels cross `split_x` (or use connected-component separation for overlapping diagonal antennae).
 
 ## 4. Skeleton Pivots, 2.5D Parallax & Spring Physics
 
-Register the measured rig in `src/live2d.ts` (`live2dRigs`). Fine-tune pivot coordinates from the exported bboxes using these anatomical anchor rules:
+Register the measured rig in `src/live2d.ts` (`live2dRigs`). Place pivot coordinates anatomically from exported bboxes:
 
 | Pivot | Exact Anchor Placement | Motion & Physics Role |
 | --- | --- | --- |
-| `body` | Bottom-center of planted paws (`x = cx`, `y ≈ y1 - 10`) | Breathing scales torso upward (`±1.8% Y`, `∓0.9% X`) while paws stay glued to the ground; tap bounce squishes cleanly here. |
-| `tail` | Inner hip root tucked behind body (`x ≈ x1 - 18`, `y ≈ y1 - 19`) | Continuous sinusoidal sway + spring impulse (`k=26, d=3.4`) on tap. |
+| `body` | Bottom-center of planted paws/feet (`x = cx`, `y ≈ y1 - 10`) | Breathing scales torso upward (`±1.8% Y`, `∓0.9% X`) while feet stay grounded; tap bounce squishes cleanly here. |
+| `tail` | Inner hip/fluke/wing root tucked behind `body` | Continuous sinusoidal sway + spring impulse (`k=26, d=3.4`) scaled by `tailAmplitude`. |
 | `neck` | Chin/upper-chest junction (`x ≈ head cx`, `y ≈ head y1 - 30`) | Master head-group rotation (`headRot = headZ * 0.14 + headX * 0.055`) + breathing bob (`-6.5 px`). |
-| `mane` | Visual center of backing layer | Follows `neck` with **spring-damped secondary lag** (`k=18, d=4.2`), reduced rotation (`0.78×`), opposite inertia roll (`-headZ.v * 0.35`), and radial fluff scale. |
-| `earL` / `earR` | Inner-bottom root tucked behind head contour | Back-layer parallax (`-7 px X, -4 px Y`) + counter-rotation + independent spring bounce (`k=42, d=4.6`). |
-| `eyeL` / `eyeR` | Exact bbox center of open eye | Front-layer parallax (`+16 px X, +11 px Y`), smooth open-eye vertical squash → curved-arc blink crossfade, plus lagged warm corneal catchlight (`+3.5 px X, +2.5 px Y`). |
-| `mouth` | Top-center directly under nose (`x = cx`, `y ≈ y0 + 7`) | Front-layer parallax (`+14 px X, +9 px Y`); crossfades `mouth_closed` → `mouth_open` scaled smoothly downward from the upper lip anchor for speech lip-sync and joyful actions. |
+| `mane` | Visual center of backing layer | Follows `neck` with spring-damped secondary lag (`k=18, d=4.2`), reduced rotation (`0.78×`), opposite inertia roll, and radial fluff scale. |
+| `earL` / `earR` (`head`) | Inner-bottom ear/stalk root tucked behind `head_clean` | Back-layer parallax (`-7 px X, -4 px Y`), counter-rotation, and independent spring bounce (`k=42, d=4.6`) scaled by `earAmplitude`. |
+| `earL` / `earR` (`body`) | Inner-top shoulder joint tucked into `body` | Follows body breathing scale + continuous idle flap (`±0.06 rad`) + tap wing impulse scaled by `earAmplitude`. |
+| `frontProp` | Grip/shoulder anchor (`body`) or nasal bridge (`head`) | Gentle sway + bobbing (`body`) or curved lift + stretch (`head`, e.g. trunk) on tap and speech. |
+| `eyeL` / `eyeR` | Exact bbox center of each open eye | Front-layer parallax (`+16 px X, +11 px Y`), smooth vertical squash → arc-blink crossfade, optional warm catchlight (`eyeCatchlight !== false`). |
+| `mouth` | Top-center directly under nose/upper-bill (`x = cx`, `y ≈ y0 + 7`) | Front-layer parallax (`+14 px X, +9 px Y`); crossfades `mouth_closed` → `mouth_open` scaled downward from upper lip for speech lip-sync and joyful taps. |
 
-### Framing & Aspect Alignment
+### Framing & Toddler-First Viewer UX Contract
 
-Because Zoo illustrations are `2048x1792` (`8:7`) while Nano Banana 3 outputs `1024x1024` (`1:1`, padded `+64 px` top/bottom at `1024` scale), `src/Live2DStage.tsx` computes scale against `(1024, 1024 * 1792 / 2048)` so the animated character fills the exact same viewport footprint as static cards without shrinking or shifting.
-
-### Viewer UX Contract (Keep It Simple for Toddlers)
-
-- **No debug chrome**: `PictureViewer` renders `<Live2DStage>` directly inside `.viewer-art` with zero extra buttons or sliders.
-- **Replace static image**: When `getLive2DRig(picture.id)` matches, do NOT render `<Illustration />` at all.
-- **Immediate natural idle**: Breathing, autonomous gentle 2.5D gaze/tilt, natural random blinking, and tail sway start immediately on open (scaled down to `0.25×` when `prefers-reduced-motion: reduce`).
-- **Tap for random action**: In `PictureViewer.tsx`, clean taps (`Math.hypot(dx, dy) < 12`, preserving horizontal swipe!) increment `actionTrigger`, picking a non-repeating action from 6 playful presets (`happyGiggle`, `playfulRoar`, `earWiggle`, `tailSwish`, `shyNod`, `curiousTilt`).
-- **Speech lip-sync**: Clicking existing Mandarin/English reading pills sets `island.speaking = true` until `ended`/`stop`/`error`, automatically driving organic mouth motion and speaking head nods without intercepting `HTMLAudioElement` via Web Audio (avoiding iOS Safari mute bugs).
+- **Exact 8:7 framing**: `src/Live2DStage.tsx` scales the `1024x1024` padded rig against `(1024, 1024 * 1792 / 2048)` so rigged cards match static cards' exact viewport footprint.
+- **Zero extra UI chrome**: `PictureViewer` renders `<Live2DStage>` directly inside `.viewer-art` with no debug buttons or sliders, and hides static `<Illustration />` completely when `getLive2DRig(picture.id)` matches.
+- **Immediate idle + tap action + speech lip-sync**: Natural idle motion starts immediately (`0.25×` under `prefers-reduced-motion: reduce`); clean taps (`Math.hypot(dx, dy) < 12`, preserving swipe) pick a non-repeating action from 6 playful presets; Mandarin/English audio pills set `island.speaking = true` to drive organic lip-sync without touching Web Audio (avoiding iOS Safari mute issues).
 
 ## 5. Integration & Verification Checklist
 
-1. Add the new `Live2DRig` entry in `src/live2d.ts`.
-2. Regenerate content-hashed URLs: `bun scripts/build-media.mjs` (writes `media.live2d.<id>` into `src/media.json`).
+1. Add the new `Live2DRig` entry in `src/live2d.ts` (and verify `public/art/live2d/<id>/` + `design/art/live2d/<id>/`).
+2. Regenerate content-hashed URLs: `bun scripts/build-media.mjs` (updates `media.live2d.<id>` in `src/media.json`).
 3. Run the full quality gate:
    ```bash
    bun run format && bun run lint && bun run typecheck && bun run check
@@ -139,7 +162,7 @@ Because Zoo illustrations are `2048x1792` (`8:7`) while Nano Banana 3 outputs `1
    python3 -B scripts/check-audio-schedule.py && bun run check:live && bun run deploy:check
    ```
 4. Live browser verification on `https://zoo.dev.hexly.ai`:
-   - Open the newly rigged card: verify `.viewer-art` has `1` `<canvas class="picture-image live2d-canvas is-ready">` and `0` static `<img>` elements.
+   - Confirm `.viewer-art` has `1` `<canvas class="picture-image live2d-canvas is-ready">` and `0` static `<img>` elements.
    - Confirm all `/art/live2d/<id>/*.webp` requests return HTTP `200` with `0` console/network errors.
-   - Click the canvas several times to confirm varied random actions play cleanly without closing/switching; swipe or click Next/Prev to confirm adjacent static cards render normally and returning restores Live2D cleanly.
-5. Commit atomically (explicitly staging `public/art/live2d/<id>`, `design/art/live2d/<id>`, `src/live2d.ts`, `src/media.json`, and any engine updates).
+   - Click the canvas several times to confirm varied playful actions play without closing/switching, and verify adjacent unrigged cards still render static `<img>` cleanly.
+5. Commit atomically (explicitly staging `public/art/live2d/<id>`, `design/art/live2d/<id>`, `src/live2d.ts`, `src/media.json`, and any runtime updates).
