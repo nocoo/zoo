@@ -44,7 +44,8 @@ self.addEventListener("fetch", (event) => {
     request.method !== "GET" ||
     url.origin !== self.location.origin ||
     request.headers.has("range") ||
-    url.pathname.startsWith("/api/")
+    url.pathname.startsWith("/api/") ||
+    url.pathname === "/live.json"
   )
     return;
   if (request.mode === "navigate") {

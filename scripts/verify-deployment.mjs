@@ -8,17 +8,35 @@ assert.ok(
   origin && /^[a-f0-9]{40}$/.test(expected),
   "Usage: bun scripts/verify-deployment.mjs <origin> <commit-sha>",
 );
+const { version: expectedVersion } = JSON.parse(await readFile("package.json", "utf8"));
 for (let attempt = 0; ; attempt++) {
   try {
-    const response = await fetch(`${origin}/api/live?t=${Date.now()}`, {
-      signal: AbortSignal.timeout(15000),
-    });
+    const [response, liveJsonResponse] = await Promise.all([
+      fetch(`${origin}/api/live?t=${Date.now()}`, {
+        signal: AbortSignal.timeout(15000),
+      }),
+      fetch(`${origin}/live.json?t=${Date.now()}`, {
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+      }),
+    ]);
     assert.ok(response.ok);
     assert.match(response.headers.get("content-type"), /^application\/json/);
     assert.equal(response.headers.get("cache-control"), "no-store");
     const live = await response.json();
     assert.equal(live.status, "ok");
     assert.equal(live.revision, expected);
+
+    assert.equal(liveJsonResponse.status, 200);
+    assert.match(
+      liveJsonResponse.headers.get("content-type") ?? "",
+      /^application\/json\s*;\s*charset=utf-8$/i,
+    );
+    assert.match(liveJsonResponse.headers.get("cache-control") ?? "", /\bno-store\b/i);
+    assert.match(liveJsonResponse.headers.get("x-robots-tag") ?? "", /\bnoindex\b/i);
+    const liveJsonBody = await liveJsonResponse.text();
+    assert.ok(Buffer.byteLength(liveJsonBody, "utf8") <= 4096);
+    assert.deepEqual(JSON.parse(liveJsonBody), { status: "ok", version: expectedVersion });
     break;
   } catch (error) {
     if (attempt === 11) throw error;

@@ -16,7 +16,7 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Media & UI](docs/05-medi
 
 ## Invariants
 
-- Static site (no auth/DB/tracking/API); build-time `GET /api/live` stays anonymous, `no-store`, and bypassed by the service worker.
+- Static site (no auth/DB/tracking/API); build-time `GET /live.json` (per `system1-live`, with legacy `/api/live` retained during migration) stays anonymous, `no-store`, and bypassed by the service worker.
 - Single flat repo: root app + dependency-free Swift `WKWebView` in `macos/` consuming `.cloudflare/output/v1/workers/default/assets/`; no workspaces or duplicate web sources.
 - Title/manifest is `小小动物岛`; `sw.js` (emitted to `.cloudflare/output/v1/workers/default/assets/sw.js`) precaches shell only (cap 48 images), bypasses audio/`/api/`/`Range`, and never forces `skipWaiting`.
 - Keep 410 cards (16 categories, including 50 `pinyin` cards) and Chinese copy/pinyin; never frame topics as developmental targets; UI specs live in `docs/05-*.md`.

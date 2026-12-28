@@ -9,4 +9,5 @@ await writeFile(
   `${assetsDir}/api/live`,
   `${JSON.stringify({ status: "ok", name, version, revision })}\n`,
 );
+await writeFile(`${assetsDir}/live.json`, `${JSON.stringify({ status: "ok", version })}\n`);
 console.log(`健康文件已生成：${name} ${version} (${revision.slice(0, 7)})。`);

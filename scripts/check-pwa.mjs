@@ -38,6 +38,7 @@ let online = true;
 const worker = await readFile(`${assetsDir}/sw.js`, "utf8");
 const shell = JSON.parse(worker.match(/const SHELL = (.*);/)[1]);
 assert.ok(shell.includes("/"));
+assert.ok(!shell.includes("/live.json"));
 assert.ok(!shell.some((url) => /^\/(api|art|audio|audio-edge|voice-preview)\//.test(url)));
 for (const url of shell)
   assert.ok((await stat(`${assetsDir}${url === "/" ? "/index.html" : url}`)).isFile());
@@ -95,6 +96,8 @@ assert.equal(await request("/audio/test.mp3"), undefined);
 assert.equal(await request("/audio-edge/en/test.mp3"), undefined);
 assert.equal(await request("/api/live"), undefined);
 assert.equal(await request("/api/live", "navigate"), undefined);
+assert.equal(await request("/live.json"), undefined);
+assert.equal(await request("/live.json", "navigate"), undefined);
 assert.equal(
   await request("/art/54.webp", "cors", new Headers({ Range: "bytes=0-10" })),
   undefined,

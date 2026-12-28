@@ -5,10 +5,19 @@ import { readFile } from "node:fs/promises";
 
 const assetsDir = ".cloudflare/output/v1/workers/default/assets";
 const expected = JSON.parse(await readFile(`${assetsDir}/api/live`, "utf8"));
+const liveJsonRaw = await readFile(`${assetsDir}/live.json`, "utf8");
+const expectedLiveJson = JSON.parse(liveJsonRaw);
+const headersText = await readFile(`${assetsDir}/_headers`, "utf8");
 const { version } = JSON.parse(await readFile("package.json", "utf8"));
 assert.equal(expected.status, "ok");
 assert.equal(expected.version, version);
 assert.match(expected.revision, /^[a-f0-9]{40}$/);
+assert.ok(Buffer.byteLength(liveJsonRaw, "utf8") <= 4096);
+assert.deepEqual(expectedLiveJson, { status: "ok", version });
+assert.match(
+  headersText,
+  /\/live\.json\n\s+Content-Type: application\/json; charset=utf-8\n\s+Cache-Control: no-store\n\s+X-Robots-Tag: noindex/,
+);
 
 const server = spawn(
   process.execPath,
@@ -50,7 +59,19 @@ try {
   assert.equal(head.status, 200);
   assert.equal(head.headers.get("cache-control"), "no-store");
   assert.equal(await head.text(), "");
-  console.log("本地 Worker 健康检查通过：GET/HEAD、JSON、版本、源码修订和禁止缓存。");
+  const liveJson = await fetch(`${origin}/live.json`, {
+    redirect: "error",
+    signal: AbortSignal.timeout(5000),
+  });
+  assert.equal(liveJson.status, 200);
+  assert.match(
+    liveJson.headers.get("content-type") ?? "",
+    /^application\/json\s*;\s*charset=utf-8$/i,
+  );
+  assert.match(liveJson.headers.get("cache-control") ?? "", /\bno-store\b/i);
+  assert.match(liveJson.headers.get("x-robots-tag") ?? "", /\bnoindex\b/i);
+  assert.deepEqual(await liveJson.json(), expectedLiveJson);
+  console.log("本地 Worker 健康检查通过：/api/live 与 /live.json 均匹配版本、头与禁止缓存。");
 } finally {
   if (server.exitCode === null) {
     const exited = once(server, "exit");
