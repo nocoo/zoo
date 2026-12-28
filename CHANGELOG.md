@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.8.4 - 2026-12-28
+
+- Retire legacy static `/api/live` artifact and redirect `/api/live` to `/live.json` with HTTP `301` via `public/_redirects`.
+- Exclude `/_redirects` from service worker precaching and update `check-live.mjs`, `check-pwa.mjs`, `verify-deployment.mjs`, and `AGENTS.md` to verify `/live.json` primary liveness and `/api/live` 301 redirect per `system1-live`.
+
 ## v1.8.3 - 2026-12-28
 
 - Add static `/live.json` health endpoint (`{"status":"ok","version":"1.8.3"}`) with `Content-Type: application/json; charset=utf-8`, `Cache-Control: no-store`, and `X-Robots-Tag: noindex` headers in `public/_headers` per `system1-live`, while keeping legacy `/api/live` intact.
