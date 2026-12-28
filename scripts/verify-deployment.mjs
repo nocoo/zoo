@@ -11,21 +11,16 @@ assert.ok(
 const { version: expectedVersion } = JSON.parse(await readFile("package.json", "utf8"));
 for (let attempt = 0; ; attempt++) {
   try {
-    const [response, liveJsonResponse] = await Promise.all([
-      fetch(`${origin}/api/live?t=${Date.now()}`, {
-        signal: AbortSignal.timeout(15000),
-      }),
+    const [liveJsonResponse, legacyResponse] = await Promise.all([
       fetch(`${origin}/live.json?t=${Date.now()}`, {
         redirect: "error",
         signal: AbortSignal.timeout(15000),
       }),
+      fetch(`${origin}/api/live`, {
+        redirect: "manual",
+        signal: AbortSignal.timeout(15000),
+      }),
     ]);
-    assert.ok(response.ok);
-    assert.match(response.headers.get("content-type"), /^application\/json/);
-    assert.equal(response.headers.get("cache-control"), "no-store");
-    const live = await response.json();
-    assert.equal(live.status, "ok");
-    assert.equal(live.revision, expected);
 
     assert.equal(liveJsonResponse.status, 200);
     assert.match(
@@ -37,6 +32,12 @@ for (let attempt = 0; ; attempt++) {
     const liveJsonBody = await liveJsonResponse.text();
     assert.ok(Buffer.byteLength(liveJsonBody, "utf8") <= 4096);
     assert.deepEqual(JSON.parse(liveJsonBody), { status: "ok", version: expectedVersion });
+
+    assert.equal(legacyResponse.status, 301);
+    assert.match(
+      legacyResponse.headers.get("location") ?? "",
+      /^(\/|https?:\/\/[^/]+\/)live\.json$/,
+    );
     break;
   } catch (error) {
     if (attempt === 11) throw error;
@@ -57,4 +58,4 @@ for (const path of [
   const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
   assert.equal(hash(remote), hash(local), `Production bytes differ: ${path}`);
 }
-console.log(`线上提交与关键资源校验通过：${expected}`);
+console.log(`线上提交与关键资源校验通过：${expected} (v${expectedVersion})`);

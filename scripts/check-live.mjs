@@ -1,23 +1,30 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 
 const assetsDir = ".cloudflare/output/v1/workers/default/assets";
-const expected = JSON.parse(await readFile(`${assetsDir}/api/live`, "utf8"));
+let hasLegacyAsset = true;
+try {
+  await access(`${assetsDir}/api/live`);
+} catch {
+  hasLegacyAsset = false;
+}
+assert.equal(hasLegacyAsset, false, "Legacy static api/live artifact must not be emitted");
+
 const liveJsonRaw = await readFile(`${assetsDir}/live.json`, "utf8");
 const expectedLiveJson = JSON.parse(liveJsonRaw);
 const headersText = await readFile(`${assetsDir}/_headers`, "utf8");
+const redirectsText = await readFile(`${assetsDir}/_redirects`, "utf8");
 const { version } = JSON.parse(await readFile("package.json", "utf8"));
-assert.equal(expected.status, "ok");
-assert.equal(expected.version, version);
-assert.match(expected.revision, /^[a-f0-9]{40}$/);
 assert.ok(Buffer.byteLength(liveJsonRaw, "utf8") <= 4096);
 assert.deepEqual(expectedLiveJson, { status: "ok", version });
 assert.match(
   headersText,
   /\/live\.json\n\s+Content-Type: application\/json; charset=utf-8\n\s+Cache-Control: no-store\n\s+X-Robots-Tag: noindex/,
 );
+assert.ok(!headersText.includes("/api/live"));
+assert.match(redirectsText, /^\/api\/live\s+\/live\.json\s+301$/m);
 
 const server = spawn(
   process.execPath,
@@ -44,21 +51,6 @@ try {
     if (!match) await new Promise((resolve) => setTimeout(resolve, 100));
   }
   const origin = match[1];
-  const response = await fetch(`${origin}/api/live`, {
-    redirect: "error",
-    signal: AbortSignal.timeout(5000),
-  });
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type"), /^application\/json/);
-  assert.equal(response.headers.get("cache-control"), "no-store");
-  assert.deepEqual(await response.json(), expected);
-  const head = await fetch(`${origin}/api/live`, {
-    method: "HEAD",
-    signal: AbortSignal.timeout(5000),
-  });
-  assert.equal(head.status, 200);
-  assert.equal(head.headers.get("cache-control"), "no-store");
-  assert.equal(await head.text(), "");
   const liveJson = await fetch(`${origin}/live.json`, {
     redirect: "error",
     signal: AbortSignal.timeout(5000),
@@ -71,7 +63,22 @@ try {
   assert.match(liveJson.headers.get("cache-control") ?? "", /\bno-store\b/i);
   assert.match(liveJson.headers.get("x-robots-tag") ?? "", /\bnoindex\b/i);
   assert.deepEqual(await liveJson.json(), expectedLiveJson);
-  console.log("本地 Worker 健康检查通过：/api/live 与 /live.json 均匹配版本、头与禁止缓存。");
+
+  const head = await fetch(`${origin}/live.json`, {
+    method: "HEAD",
+    signal: AbortSignal.timeout(5000),
+  });
+  assert.equal(head.status, 200);
+  assert.match(head.headers.get("cache-control") ?? "", /\bno-store\b/i);
+  assert.equal(await head.text(), "");
+
+  const legacy = await fetch(`${origin}/api/live`, {
+    redirect: "manual",
+    signal: AbortSignal.timeout(5000),
+  });
+  assert.equal(legacy.status, 301);
+  assert.match(legacy.headers.get("location") ?? "", /^(\/|https?:\/\/[^/]+\/)live\.json$/);
+  console.log("本地 Worker 健康检查通过：/live.json 匹配版本、头与禁止缓存，/api/live 返回 301。");
 } finally {
   if (server.exitCode === null) {
     const exited = once(server, "exit");

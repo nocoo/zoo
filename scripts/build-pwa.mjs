@@ -17,7 +17,10 @@ for (const path of paths) hash.update(path).update(await readFile(path));
 const shell = paths
   .filter(
     (path) =>
-      !excludedPaths.test(path) && !path.endsWith("/_headers") && !path.endsWith("/live.json"),
+      !excludedPaths.test(path) &&
+      !path.endsWith("/_headers") &&
+      !path.endsWith("/_redirects") &&
+      !path.endsWith("/live.json"),
   )
   .map((path) => path.replace(assetsPrefix, "").replace("/index.html", "/"));
 await writeFile(
