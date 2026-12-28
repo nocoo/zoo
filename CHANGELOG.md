@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.8.3 - 2026-12-28
+
+- Add static `/live.json` health endpoint (`{"status":"ok","version":"1.8.3"}`) with `Content-Type: application/json; charset=utf-8`, `Cache-Control: no-store`, and `X-Robots-Tag: noindex` headers in `public/_headers` per `system1-live`, while keeping legacy `/api/live` intact.
+- Exclude `/live.json` from service worker precaching and fetch interception, and verify `/live.json` in `check-live.mjs`, `check-pwa.mjs`, and `verify-deployment.mjs`.
+- Include recent dependency bumps (`cf` `1.4.0`, `@cloudflare/vite-plugin` `2.2.3`, `vite` `8.4.5`, `@types/react`, `@types/node`).
+
 ## v1.8.2 - 2026-12-20
 
 - Migrate tooling and CI to Bun 1.5.0 and `nocoo/base-ci` `v2026.29`.
