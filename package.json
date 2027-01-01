@@ -52,6 +52,6 @@
   "private": true,
   "overrides": {
     "sharp": "0.35.5",
-    "ws": "^8.23.0"
+    "ws": "^8.23.4"
   }
 }
